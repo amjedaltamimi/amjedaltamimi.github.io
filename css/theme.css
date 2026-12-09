@@ -1,17 +1,17 @@
-/* Solid editorial palette. Change these tokens to customize the final colors. */
+/* Neutral grayscale palette. Change these tokens to customize the final colors. */
 :root {
   color-scheme: light;
-  --bg: #f7f7f5;
+  --bg: #f6f6f5;
   --surface: #fff;
-  --surface-hover: #eef1f0;
-  --text: #202523;
-  --muted: #525d59;
-  --line: #d3dad6;
-  --accent: #126b58;
+  --surface-hover: #eeeeee;
+  --text: #1d1f21;
+  --muted: #575b5f;
+  --line: #d9dadb;
+  --accent: #1d1f21;
   --accent-ink: #fff;
-  --accent-soft: #e6f1eb;
-  --header: #f7f7f5;
-  --shadow: 0 5px 18px #15281e0b;
+  --accent-soft: #ececec;
+  --header: #f6f6f5;
+  --shadow: 0 5px 18px #0000000b;
   --draft-line: #858585;
   --max-width: 68rem;
   --radius: 10px;
@@ -21,16 +21,16 @@
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #171b1a;
-  --surface: #202624;
-  --surface-hover: #2a3430;
-  --text: #f0f4f1;
-  --muted: #b7c3bc;
-  --line: #3d4943;
-  --accent: #8edbbb;
-  --accent-ink: #14271e;
-  --accent-soft: #293d33;
-  --header: #171b1a;
+  --bg: #161718;
+  --surface: #1f2022;
+  --surface-hover: #2a2b2e;
+  --text: #f2f2f3;
+  --muted: #b3b5b8;
+  --line: #393b3e;
+  --accent: #ededee;
+  --accent-ink: #161718;
+  --accent-soft: #2c2d30;
+  --header: #161718;
   --shadow: 0 5px 18px #0002;
   --draft-line: #a5a5a5;
 }
