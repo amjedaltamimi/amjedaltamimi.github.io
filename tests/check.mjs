@@ -1,0 +1,77 @@
+import assert from 'node:assert/strict';
+import { access, readFile } from 'node:fs/promises';
+import { profile } from '../js/data/profile.js';
+import { renderPage } from '../js/render.js';
+import { projects, allProjects } from '../js/components/projects.js';
+import { safeURL, escapeHTML } from '../js/utils/html.js';
+
+const countCards = html => (html.match(/class="card project-card"/g) || []).length;
+const example = profile.projects[0];
+for (const language of ['en', 'ar']) {
+  const page = renderPage(language, 'dark');
+  const archive = renderPage(language, 'light', 'projects');
+  assert.ok(page.includes(profile.name));
+  assert.ok(!page.includes('id="education"'));
+  assert.ok(!page.includes('3.44'));
+  assert.ok(!page.includes('أمجد التميمي'));
+  assert.ok(page.includes('dir="ltr" lang="en"'));
+  assert.ok(archive.includes(profile.name));
+  assert.equal((page.match(/<h1\b/g) || []).length, 1);
+  assert.equal((archive.match(/<h1\b/g) || []).length, 1);
+  for (const id of ['about', 'experience', 'projects', 'skills', 'training', 'contact']) assert.ok(page.includes(`id="${id}"`));
+  const contact = page.slice(page.indexOf('id="contact"'));
+  for (const link of profile.socialLinks.filter(item => item.url)) assert.ok(contact.includes(safeURL(link.url)));
+  assert.ok(!contact.includes('github.com'));
+  assert.ok(!contact.includes('social-text'));
+  assert.ok(!page.includes('section-number'));
+  assert.ok(!page.includes('project-index'));
+  assert.ok(page.includes('hero-portrait'));
+  assert.ok(page.includes('grid-cols-1 gap-4 md:grid-cols-2'));
+  assert.ok(archive.includes('./index.html#projects'));
+  for (const html of [page, archive]) {
+    assert.ok(html.includes('data-reveal'));
+    assert.ok(!html.includes('href=""'));
+    assert.ok(!html.includes('undefined'));
+  }
+  // Cover zero, below limit, at limit and overflow cases, without adding fictional portfolio entries.
+  for (const n of [0, 1, 5, 6, 7, 12]) {
+    const fixture = { ...profile, projects: Array.from({length:n}, () => ({...example, repositoryUrl:'', url:''})) };
+    const home = projects(fixture, language);
+    const all = allProjects(fixture, language);
+    assert.equal(countCards(home), Math.min(n, 6));
+    assert.equal(countCards(all), n);
+    assert.equal(home.includes('href="./projects.html"'), n > 6);
+    assert.ok(!home.includes('repository-link'));
+    assert.ok(!home.includes('href=""'));
+  }
+  for (const [repo, demo, repoExpected, demoExpected] of [
+    ['', '', false, false], [undefined, undefined, false, false],
+    ['https://github.com/example/project', '', true, false],
+    ['', 'https://example.com', false, true],
+    ['https://github.com/example/project', 'https://example.com', true, true],
+    ['javascript:alert(1)', '', false, false]
+  ]) {
+    const fixture = { ...profile, projects:[{...example, repositoryUrl:repo, url:demo}] };
+    const html = projects(fixture, language);
+    assert.equal(html.includes('class="repository-link"'), repoExpected);
+    if (repoExpected) {
+      assert.ok(html.includes(profile.ui.repository[language]));
+      assert.ok(html.includes('target="_blank" rel="noopener noreferrer"'));
+    }
+    assert.equal(html.includes('href="https://example.com"'), demoExpected);
+    assert.ok(!html.includes('href=""'));
+  }
+}
+assert.equal(safeURL('javascript:alert(1)'), '');
+assert.equal(safeURL(''), '');
+assert.equal(escapeHTML('<script>'), '&lt;script&gt;');
+for (const path of [profile.cv.path, profile.photo.path, profile.projectIcons.repository, ...profile.socialLinks.map(item=>item.iconPath)]) await access(new URL('../' + path, import.meta.url));
+for (const filename of ['index.html', 'projects.html']) {
+  const html = await readFile(new URL('../' + filename, import.meta.url), 'utf8');
+  assert.ok(html.includes('<meta name="description"'));
+  assert.ok(!html.includes('{{APP}}'));
+  assert.ok(!html.includes('id="education"'));
+  assert.ok(!html.includes('3.44'));
+  assert.ok(html.includes(`data-page="${filename === 'index.html' ? 'home' : 'projects'}"`));
+}
+console.log('Passed: bilingual pages, project limits, optional links, local assets, metadata, and layout contracts.');

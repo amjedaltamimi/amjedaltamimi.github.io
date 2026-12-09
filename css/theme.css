@@ -1,0 +1,36 @@
+/* Solid editorial palette. Change these tokens to customize the final colors. */
+:root {
+  color-scheme: light;
+  --bg: #f7f7f5;
+  --surface: #fff;
+  --surface-hover: #eef1f0;
+  --text: #202523;
+  --muted: #525d59;
+  --line: #d3dad6;
+  --accent: #126b58;
+  --accent-ink: #fff;
+  --accent-soft: #e6f1eb;
+  --header: #f7f7f5;
+  --shadow: 0 5px 18px #15281e0b;
+  --draft-line: #858585;
+  --max-width: 68rem;
+  --radius: 10px;
+  --social-size: 48px;
+  --icon-size: 24px;
+  --portrait-size: 240px;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #171b1a;
+  --surface: #202624;
+  --surface-hover: #2a3430;
+  --text: #f0f4f1;
+  --muted: #b7c3bc;
+  --line: #3d4943;
+  --accent: #8edbbb;
+  --accent-ink: #14271e;
+  --accent-soft: #293d33;
+  --header: #171b1a;
+  --shadow: 0 5px 18px #0002;
+  --draft-line: #a5a5a5;
+}

@@ -1,0 +1,26 @@
+.site-header { position: sticky; inset-block-start: 0; z-index: 10; background: var(--header); border-bottom: 1px solid var(--line); }
+.header-inner { min-height: 4.4rem; gap: .5rem; position: relative; }
+.brand { font-family: var(--font-en); unicode-bidi: isolate; font-size: var(--font-brand); font-weight: 700; letter-spacing: -.025em; white-space: nowrap; }
+.brand span { color: var(--accent); }
+.header-actions { gap: .2rem; flex-shrink: 0; }
+.icon-button, .language-button { background: transparent; border: 0; min-height: 44px; min-width: 44px; border-radius: 50px; padding: .4rem; display: inline-grid; place-items: center; }
+.language-button { font-size: .82rem; font-weight: 650; }
+.icon-button:hover, .language-button:hover { background: var(--accent-soft); }
+.navigation { display: none; position: absolute; inset-inline: 0; inset-block-start: 100%; background: var(--header); border: 0; border-radius: 8px; box-shadow: var(--shadow); }
+.navigation.is-open { display: block; }
+.navigation ul { flex-direction: column; padding: .5rem; }
+.navigation a { display: block; padding: .7rem; color: var(--muted); font-size: .88rem; }
+.navigation a:hover { color: var(--accent); }
+@media (min-width: 1180px) {
+  .navigation { display: block; position: static; background: transparent; border: 0; box-shadow: none; }
+  .navigation ul { flex-direction: row; padding: 0; gap: .3rem; }
+  .navigation a { padding: .45rem; }
+  .menu-button { display: none; }
+}
+@media (max-width: 360px) { .brand { font-family: var(--font-en); unicode-bidi: isolate; font-size: .7rem; } .header-actions { gap: 0; } }
+/* Keep anchor navigation visible if the browser cannot run JavaScript. */
+html:not(.js-enabled) .header-actions { display: none; }
+html:not(.js-enabled) .site-header { position: static; }
+html:not(.js-enabled) .navigation { display: block; position: static; border: 0; background: transparent; box-shadow: none; }
+html:not(.js-enabled) .header-inner { flex-wrap: wrap; padding-block: .65rem; }
+html:not(.js-enabled) .navigation ul { flex-direction: row; flex-wrap: wrap; }

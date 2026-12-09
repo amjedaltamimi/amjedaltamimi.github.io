@@ -1,0 +1,518 @@
+/* Only the active construction pass hides content. The real document remains in flow. */
+[data-reveal].build-pending {
+  opacity: 0;
+}
+[data-reveal].build-draft {
+  opacity: 1;
+  filter: grayscale(1);
+  clip-path: inset(0 calc(100% - var(--write-progress, 100%)) 0 0);
+}
+[data-reveal].build-paint {
+  opacity: 1;
+  filter: grayscale(var(--draft-gray, 1));
+}
+[data-reveal]:focus-within {
+  opacity: 1;
+  filter: none;
+  clip-path: none;
+}
+html[dir="rtl"] [data-reveal].build-draft {
+  clip-path: inset(0 0 0 calc(100% - var(--write-progress, 100%)));
+}
+.build-trace {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+.build-trace path {
+  fill: none;
+  stroke: var(--draft-line);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.build-swatch {
+  position: absolute;
+  left: 11px;
+  top: 23px;
+  width: 9px;
+  height: 9px;
+  border: 1px solid white;
+  border-radius: 50%;
+  background: var(--paint-color, var(--accent));
+  box-shadow: 0 0 0 1px #0004;
+}
+/* Decorative stage is a fixed overlay; it never captures touch or scroll. */
+.build-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  pointer-events: none;
+  direction: ltr;
+}
+.build-decoration {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.build-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: flex-start;
+  z-index: 2;
+  color: var(--builder-color);
+  transition: none;
+  will-change: transform;
+}
+/* Fixed worker identities; the paint swatch independently shows the active paint color. */
+.builder-0 {
+  --builder-color: #3b82f6;
+  --builder-tag: #1d4ed8;
+}
+.builder-1 {
+  --builder-color: #a855f7;
+  --builder-tag: #7e22ce;
+}
+.builder-2 {
+  --builder-color: #f59e0b;
+  --builder-tag: #92400e;
+}
+.build-cursor.is-idle {
+  opacity: 0.88;
+}
+/* Parked labels sit beneath the cursor so all three tips share one vertical axis. */
+.build-cursor.is-idle span {
+  position: absolute;
+  top: 26px;
+  left: 50%;
+  margin: 0;
+  transform: translateX(-50%);
+  padding: 2px 5px;
+}
+/* Keep parked workers off the reading area on compact screens. */
+.build-cursor.is-idle.is-compact span {
+  display: none;
+}
+.build-cursor.is-idle.is-compact svg {
+  width: 17px;
+  height: 21px;
+}
+.build-cursor.is-idle.is-compact .build-swatch {
+  top: 17px;
+  left: 8px;
+  width: 7px;
+  height: 7px;
+}
+.build-cursor svg {
+  filter: drop-shadow(0 0 5px var(--builder-color))
+    drop-shadow(0 0 11px var(--builder-color)) drop-shadow(0 2px 3px #0005);
+}
+.build-cursor span {
+  margin-top: 17px;
+  margin-left: -4px;
+  border-radius: 5px;
+  background: var(--builder-tag);
+  color: white;
+  font: 600 10px/1.1 var(--font-en);
+  padding: 4px 7px;
+  white-space: nowrap;
+  box-shadow:
+    0 0 12px color-mix(in srgb, var(--builder-color) 42%, transparent),
+    0 2px 9px #0002;
+}
+.build-click {
+  position: absolute;
+  left: -7px;
+  top: -8px;
+  width: 20px;
+  height: 20px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  opacity: 0;
+}
+.build-keyboard {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 86px;
+  height: 36px;
+  transform-origin: center;
+  z-index: 1;
+  padding: 4px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--header);
+  box-shadow:
+    0 5px 18px #0003,
+    inset 0 1px 1px var(--line);
+}
+.build-key-grid {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  grid-auto-rows: 4px;
+  gap: 2px;
+}
+.build-key {
+  background: var(--surface-hover);
+  border-radius: 2px;
+  border: 1px solid var(--line);
+  box-shadow: 0 1px 1px #0002;
+}
+.build-key.key-down {
+  background: var(--accent);
+  transform: translateY(1px);
+}
+.build-space {
+  grid-column: span 6;
+}
+.build-keyboard.is-compact {
+  padding: 3px;
+  border-radius: 4px;
+}
+.build-keyboard.is-compact .build-key-grid {
+  grid-auto-rows: 3px;
+  gap: 1px;
+}
+.build-keyboard.is-compact .build-key {
+  border: 0;
+  border-radius: 1px;
+}
+.build-skip {
+  pointer-events: auto;
+  position: absolute;
+  bottom: max(13px, env(safe-area-inset-bottom));
+  right: 12px;
+  min-height: 38px;
+  padding: 7px 11px;
+  border-radius: 100px;
+  border: 1px solid var(--line);
+  background: var(--header);
+  color: var(--muted);
+  font-size: 11px;
+}
+/* A horizontal light line draws first, then expands vertically into a square portal. */
+/* Center the portal in the viewport. */
+.build-door {
+  --portal-glow: #75e6c1;
+  position: absolute;
+  width: 208px;
+  height: 78px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  perspective: 220px;
+}
+.build-door-frame {
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid var(--portal-glow);
+  border-radius: 9px;
+  overflow: hidden;
+  box-shadow:
+    0 0 8px var(--portal-glow),
+    0 0 20px var(--portal-glow),
+    0 0 40px #75e6c144;
+  background: var(--bg);
+  opacity: 0;
+  transform: scaleY(0.025);
+  transform-origin: center;
+}
+.build-door-dark {
+  position: absolute;
+  inset: 0;
+  background: #0b0f0e;
+  box-shadow: inset 0 0 18px #000;
+  font: 500 12px/1 ui-monospace, 'Cascadia Code', Consolas, monospace;
+  color: #d7f5e9;
+}
+/* Terminal chrome: three traffic-light dots and a single prompt line. */
+.build-term-bar {
+  display: flex;
+  gap: 5px;
+  padding: 8px 10px;
+  border-bottom: 1px solid #ffffff14;
+}
+.build-term-bar i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff5f57;
+}
+.build-term-bar i:nth-child(2) { background: #febc2e; }
+.build-term-bar i:nth-child(3) { background: #28c840; }
+.build-term-line {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 13px 12px;
+  white-space: nowrap;
+}
+.build-term-line b { color: var(--portal-glow); font-weight: 700; }
+.build-term-in,
+.build-term-out {
+  display: none;
+  overflow: hidden;
+  width: 0;
+  border-right: 2px solid var(--portal-glow);
+  padding-right: 2px;
+}
+.build-term-out { color: var(--portal-glow); }
+.build-opening .build-term-in {
+  display: inline-block;
+  animation: term-type 300ms 190ms steps(13, end) forwards, term-caret 420ms step-end infinite;
+}
+.build-ending .build-term-out {
+  display: inline-block;
+  animation: term-type-out 360ms 200ms steps(16, end) forwards, term-caret 420ms step-end infinite;
+}
+@keyframes term-type { to { width: 13ch; } }
+@keyframes term-type-out { to { width: 16ch; } }
+@keyframes term-caret { 50% { border-color: transparent; } }
+/* Workers glow brighter while they are in flight. */
+.build-cursor.is-flying svg {
+  filter: drop-shadow(0 0 7px var(--builder-color)) drop-shadow(0 0 18px var(--builder-color))
+    drop-shadow(0 0 28px var(--builder-color));
+}
+.build-cursor.is-flying span { opacity: 0; }
+/* Hide the physical door and keep the glowing portal. */
+.build-door-leaf {
+  display: none;
+}
+.build-door-leaf i {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.build-door::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% - 1px);
+  height: 2px;
+  background: var(--portal-glow);
+  box-shadow:
+    0 0 9px var(--portal-glow),
+    0 0 22px var(--portal-glow);
+  transform: scaleX(0);
+  opacity: 0;
+}
+.build-door::before {
+  content: "";
+  position: absolute;
+  inset: -28px;
+  background: radial-gradient(
+    ellipse,
+    #75e6c144,
+    #75e6c11a 40%,
+    transparent 72%
+  );
+  opacity: 0;
+  pointer-events: none;
+}
+.build-opening .build-door,
+.build-ending .build-door {
+  opacity: 1;
+  z-index: 0;
+}
+.build-opening .build-door::after,
+.build-ending .build-door::after {
+  animation: portal-line-in 520ms ease-out both;
+}
+.build-opening .build-door-frame,
+.build-ending .build-door-frame {
+  animation: portal-square-in 520ms ease-in-out both;
+}
+.build-opening .build-door-leaf,
+.build-ending .build-door-leaf {
+  animation: portal-leaf-in 180ms 340ms ease-out both;
+}
+.build-opening .build-door::before,
+.build-ending .build-door::before {
+  animation: portal-light-in 520ms ease-out both;
+}
+@keyframes portal-line-in {
+  0% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  30% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  65%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+@keyframes portal-square-in {
+  0%,
+  30% {
+    transform: scaleY(0.025);
+    opacity: 0;
+  }
+  31% {
+    opacity: 1;
+  }
+  65%,
+  100% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+@keyframes portal-leaf-in {
+  to {
+    transform: rotateY(-105deg);
+  }
+}
+@keyframes portal-light-in {
+  0%,
+  25% {
+    opacity: 0;
+  }
+  70%,
+  100% {
+    opacity: 1;
+  }
+}
+/* Reverse the shape sequence after the workers have entered or departed. */
+.build-intro-closed .build-door-frame,
+.build-closed .build-door-frame {
+  animation: portal-square-out 440ms ease-in-out both;
+}
+.build-intro-closed .build-door-leaf,
+.build-closed .build-door-leaf {
+  animation: portal-leaf-out 180ms ease-in both;
+}
+.build-intro-closed .build-door::after,
+.build-closed .build-door::after {
+  animation: portal-line-out 440ms ease-in both;
+}
+.build-intro-closed .build-door::before,
+.build-closed .build-door::before {
+  animation: portal-light-out 440ms ease-out both;
+}
+@keyframes portal-square-out {
+  0%,
+  38% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  75% {
+    transform: scaleY(0.025);
+    opacity: 1;
+  }
+  76%,
+  100% {
+    transform: scaleY(0.025);
+    opacity: 0;
+  }
+}
+@keyframes portal-leaf-out {
+  from {
+    transform: rotateY(-105deg);
+  }
+  to {
+    transform: rotateY(0);
+  }
+}
+@keyframes portal-line-out {
+  0%,
+  65% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+  75% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+}
+@keyframes portal-light-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+.build-ending .build-skip {
+  display: none;
+}
+@media (max-width: 380px) {
+  .build-skip {
+    bottom: 65px;
+    right: 8px;
+  }
+  .build-cursor span {
+    font-size: 9px;
+    padding: 3px 5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+  [data-reveal].build-pending {
+    opacity: 1;
+  }
+  .build-stage {
+    display: none !important;
+  }
+}
+@media print {
+  .site-header,
+  .hero-actions,
+  .site-footer,
+  .skip-link,
+  .build-stage {
+    display: none !important;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+  .card,
+  .training-card,
+  .skill-card {
+    break-inside: avoid;
+    box-shadow: none;
+  }
+  :root[data-theme] {
+    color-scheme: light;
+    --bg: white;
+    --surface: white;
+    --text: black;
+    --muted: #444;
+    --line: #ccc;
+    --accent: #304c9a;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    filter: none !important;
+    clip-path: none !important;
+  }
+}

@@ -1,0 +1,21 @@
+/* Global document, solid canvas and accessible focus. */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 7rem; }
+body { margin: 0; background: var(--bg); color: var(--text); min-height: 100vh; }
+:where(h1,h2,h3,p,ul,dl,dd) { margin: 0; }
+:where(ul) { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button, a { -webkit-tap-highlight-color: transparent; }
+svg { flex-shrink: 0; vertical-align: middle; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+::selection { background: var(--accent); color: var(--accent-ink); }
+.skip-link { position: fixed; inset-block-start: .5rem; inset-inline-start: .5rem; z-index: 100; padding: .6rem 1rem; background: var(--accent); color: var(--accent-ink); transform: translateY(-160%); }
+.skip-link:focus { transform: none; }
+.muted { color: var(--muted); }
+/* Solid surfaces and subtle outlines; no transparency or blur. */
+:where(.card,.skill-card,.training-card,.contact-intro,.about-copy) {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}

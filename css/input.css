@@ -1,0 +1,4 @@
+/* Tailwind v4 CLI entry point. The compiler scans the HTML and JS templates. */
+@import "tailwindcss" source(none);
+@source "../templates";
+@source "../js";

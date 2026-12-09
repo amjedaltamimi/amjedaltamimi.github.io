@@ -1,0 +1,13 @@
+.contact-intro { margin-block-end: 1.7rem; padding: clamp(1.25rem, 3vw, 2rem); }
+.contact-intro h3 { font-size: clamp(1.2rem, 2.5vw, 1.7rem); margin-bottom: .65rem; }
+.contact-intro p { color: var(--muted); max-width: 65ch; }
+/* Only icons are visible. Links wrap naturally and never stretch with the image. */
+.social-links { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.social-link { display: grid; place-items: center; width: var(--social-size); height: var(--social-size); flex: none; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); transition: border-color .2s ease, background .2s ease; }
+.social-link:hover { border-color: var(--accent); background: var(--accent-soft); }
+.custom-icon { display: block; width: var(--icon-size); height: var(--icon-size); max-width: var(--icon-size); max-height: var(--icon-size); object-fit: contain; flex: none; }
+.site-footer { padding-block: 1.5rem; color: var(--muted); font-size: .8rem; }
+.footer-inner { gap: .8rem; }
+.footer-inner .text-link { margin: 0; }
+/* Space for the final exit animation, without changing the document scroll behavior. */
+.site-footer { padding-block-end: 6rem; }

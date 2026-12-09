@@ -1,0 +1,71 @@
+/* Shared card styles and section-specific details. */
+.card { padding: clamp(1.15rem, 2.6vw, 1.8rem); overflow-wrap: anywhere; }
+.card h3, .skill-card h3, .training-card h3 { font-size: 1.13rem; }
+.card h3 { margin-block: .45rem .45rem; }
+.eyebrow { font-size: .76rem; font-weight: 650; color: var(--accent); }
+.company { color: var(--muted); font-size: .9rem; font-weight: 550; }
+.period { font-size: .84rem; margin-top: .35rem; }
+.bullet-list { padding-inline-start: 1.15rem; list-style: disc; margin-block: 1rem; color: var(--muted); font-size: .94rem; }
+.bullet-list li + li { margin-top: .6rem; }
+.bullet-list li::marker { color: var(--accent); }
+.tags { gap: .4rem; margin-block-start: 1rem; }
+.tags li { padding: .16rem .55rem; background: var(--accent-soft); border: 0; border-radius: 100px; font-size: .78rem; line-height: 1.65; color: var(--muted); }
+.project-details { margin-block: 1.2rem; }
+.project-details dt { font-size: .8rem; font-weight: 650; color: var(--text); margin-bottom: .25rem; }
+.project-details dd { color: var(--muted); font-size: .94rem; }
+.project-details dd + dt { margin-top: .9rem; }
+.skill-card { padding: clamp(1.15rem, 2.6vw, 1.8rem); }
+.skill-card .tags { margin-block-start: .75rem; }
+.training-card { padding: clamp(1.15rem, 2.6vw, 1.8rem); }
+.training-card .company { margin-block: .4rem; }
+.training-card p:last-child { color: var(--muted); max-width: 85ch; font-size: .94rem; }
+.text-link { display: inline-flex; align-items: center; gap: .4rem; color: var(--accent); font-size: .88rem; font-weight: 600; margin-block-start: .75rem; }
+.text-link:hover { text-decoration: underline; }
+
+/* Optional project links and independent archive page. */
+.project-card { display: flex; flex-direction: column; }
+.project-links { display: flex; flex-wrap: wrap; align-items: center; gap: .85rem; margin-block-start: auto; padding-block-start: 1.1rem; }
+.project-links .text-link { margin: 0; }
+/* A clear, labeled action appears only when a repository URL is configured. */
+.repository-link, .project-demo-link { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 46px; padding: .65rem 1rem; border-radius: 100px; font-size: .88rem; font-weight: 650; transition: background .2s ease, box-shadow .2s ease; }
+.repository-link { background: var(--accent); color: var(--accent-ink); }
+.repository-link:hover { filter: brightness(.93); }
+.repository-link .custom-icon { width: 26px; height: 26px; padding: 3px; border-radius: 50%; background: #fff; }
+.repository-link > svg, .project-demo-link > svg { width: 16px; height: 16px; }
+.project-demo-link { background: var(--accent-soft); color: var(--accent); }
+.project-demo-link:hover { background: var(--surface-hover); }
+.projects-more { margin-block-start: 1.5rem; }
+.project-archive { padding-block: clamp(2.5rem, 5vw, 4.25rem); min-height: 65vh; }
+.project-archive h1 { font-size: clamp(2rem, 5vw, 3.5rem); margin-block: .75rem 2rem; }
+
+/* Compact cards and native disclosure controls. */
+.cards-grid { align-items: start; }
+.card, .skill-card, .training-card { padding: clamp(.9rem, 2vw, 1.25rem); }
+.card .tags, .skill-card .tags { margin-block-start: .65rem; }
+.project-links { margin-block-start: .65rem; padding-block-start: 0; }
+.card-disclosure { margin-block-start: .75rem; border-block-start: 1px solid var(--line); }
+.card-disclosure summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-size: .88rem;
+  font-weight: 600;
+  min-height: 44px;
+  padding-block: .65rem;
+}
+.disclosure-content { padding-block: .25rem .65rem; color: var(--muted); font-size: .94rem; }
+.disclosure-content p + p { margin-block-start: .5rem; }
+.disclosure-content .bullet-list { margin-block: 0; }
+
+/* Cards in a row share one height; the Details toggle sits on a common baseline. */
+.cards-grid { align-items: stretch; }
+.card, .training-card { display: flex; flex-direction: column; }
+.card .card-disclosure, .training-card .card-disclosure { margin-block-start: auto; }
+.card .tags, .training-card .company { margin-block-end: .75rem; }
+.card, .skill-card, .training-card { padding: clamp(1rem, 2.2vw, 1.4rem); transition: border-color .2s ease, transform .2s ease; }
+@media (hover: hover) {
+  .card:hover, .skill-card:hover, .training-card:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+}
+.card h3, .skill-card h3, .training-card h3 { line-height: 1.35; }
+.eyebrow { letter-spacing: .02em; text-transform: uppercase; font-size: .7rem; }
+html[lang="ar"] .eyebrow { text-transform: none; letter-spacing: 0; font-size: .78rem; }
+.period { display: inline-block; margin-top: .4rem; }

@@ -1,0 +1,19 @@
+/* Add font files to assets/fonts/ and uncomment an @font-face declaration.
+@font-face {
+  font-family: 'MyFont';
+  src: url('../assets/fonts/my-font.woff2') format('woff2');
+  font-display: swap;
+  font-weight: 100 900;
+}
+*/
+:root {
+  --font-en: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-ar: Tahoma, Arial, sans-serif;
+  --font-base: 1rem;
+  --font-brand: .85rem;
+  --line-height: 1.75;
+}
+body { font-family: var(--font-en); font-size: var(--font-base); line-height: var(--line-height); }
+html[lang="ar"] body { font-family: var(--font-ar); line-height: 1.95; }
+h1, h2, h3 { line-height: 1.2; font-weight: 650; }
+html[lang="ar"] :is(h1,h2,h3) { line-height: 1.5; }
