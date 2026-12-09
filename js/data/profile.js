@@ -125,6 +125,5 @@ export const profile = {
     noProjects: { en: 'No projects to display yet.', ar: 'لا توجد مشاريع لعرضها حالياً.' },
     projectLink: { en: 'View project', ar: 'عرض المشروع' },
     top: { en: 'Back to top', ar: 'العودة للأعلى' },
-    footer: { en: 'Personal portfolio', ar: 'الموقع المهني الشخصي' }
   }
 };

@@ -11,5 +11,5 @@ export function contact(profile, lang) {
 }
 export function footer(profile, lang) {
   const t = value => text(value, lang);
-  return `<footer class="site-footer"><div class="container footer-inner flex flex-wrap justify-between items-center"><p data-reveal>© ${new Date().getFullYear()} <bdi dir="ltr" lang="en">${t(profile.name)}</bdi> <span>· ${t(profile.ui.footer)}</span></p><a class="text-link" href="#top">${t(profile.ui.top)}${icon('up')}</a></div></footer>`;
+  return `<footer class="site-footer"><div class="container footer-inner flex flex-wrap justify-between items-center"><p data-reveal>© ${new Date().getFullYear()} <bdi dir="ltr" lang="en">${t(profile.name)}</bdi></p><a class="text-link" href="#top">${t(profile.ui.top)}${icon('up')}</a></div></footer>`;
 }
