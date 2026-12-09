@@ -11,7 +11,10 @@ for (const [page, filename] of [['home', 'index.html'], ['projects', 'projects.h
   const values = {
     PAGE: page, LANG: lang, DIR: lang === 'ar' ? 'rtl' : 'ltr', THEME: theme,
     TITLE: escapeHTML(`${profile.name} | ${page === 'home' ? profile.title[lang] : profile.ui.allProjects[lang]}`),
-    DESCRIPTION: escapeHTML(profile.introduction[lang]), APP: renderPage(lang, theme, page)
+    DESCRIPTION: escapeHTML(profile.introduction[lang]), APP: renderPage(lang, theme, page),
+    NAME: escapeHTML(profile.name),
+    URL: escapeHTML(new URL(page === 'home' ? '' : filename, profile.site.url).href),
+    IMAGE: escapeHTML(new URL(profile.site.shareImage, profile.site.url).href)
   };
   const html = template.replace(/\{\{([A-Z]+)\}\}/g, (_, key) => values[key]);
   await writeFile(new URL(`../${filename}`, import.meta.url), html);

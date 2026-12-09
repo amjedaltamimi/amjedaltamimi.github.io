@@ -2,6 +2,8 @@
 // Bilingual fields use { en, ar }; fixed names use a single string.
 export const profile = {
   settings: { defaultLanguage: 'en', defaultTheme: 'dark', homeProjectLimit: 6 },
+  // Public address of the published site; used for the canonical link and share previews.
+  site: { url: 'https://amjedaltamimi.github.io/', shareImage: 'assets/images/og-image.jpg' },
   name: 'Amjed Al-Tamimi',
   title: { en: 'AI Engineer | Python & FastAPI | LLMs, RAG & Agents', ar: 'مهندس ذكاء اصطناعي | Python وFastAPI | النماذج اللغوية وRAG والوكلاء' },
   location: { en: 'Amman, Jordan', ar: 'عمّان، الأردن' },
