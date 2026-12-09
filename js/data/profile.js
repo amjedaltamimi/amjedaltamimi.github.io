@@ -6,18 +6,18 @@ export const profile = {
   // Public address of the published site; used for the canonical link and share previews.
   site: { url: 'https://amjedaltamimi.github.io/', shareImage: 'assets/images/og-image.jpg' },
   name: 'Amjed Al-Tamimi',
-  title: { en: 'AI Engineer | Python & FastAPI | LLMs, RAG & Agents', ar: 'مهندس ذكاء اصطناعي | Python وFastAPI | النماذج اللغوية وRAG والوكلاء الأذكياء' },
+  title: { en: 'AI Engineer | Python & FastAPI | LLMs, RAG & Agents', ar: 'مهندس ذكاء اصطناعي | تطوير الأنظمة الخلفية بلغة Python | النماذج اللغوية الكبيرة' },
   location: { en: 'Amman, Jordan', ar: 'عمّان، الأردن' },
   // Short metadata description; the full summary is displayed in About.
   introduction: {
     en: 'AI engineer with a BSc in Artificial Intelligence and hands-on experience delivering Python enterprise systems and AI-enabled web applications.',
-    ar: 'مهندس ذكاء اصطناعي، أبني الأنظمة الخلفية بلغة Python وأضيف قدرات الذكاء الاصطناعي إلى التطبيقات، ولي خبرة عملية في أنظمة المؤسسات.'
+    ar: 'مهندس ذكاء اصطناعي، أطوّر الأنظمة الخلفية بلغة Python وتطبيقات تعتمد على الذكاء الاصطناعي، ولديّ خبرة عملية في أنظمة إدارة المؤسسات.'
   },
   about: {
     en: 'I’m an AI engineer with a BSc in Artificial Intelligence. I build Python backends and AI-powered features, and I’ve delivered work on Frappe/ERPNext enterprise systems and on a Django/Next.js application with AI capabilities. I also built an internal platform that turns real-estate photos into marketing-video content. My current focus is LLM engineering: RAG pipelines, AI agents and FastAPI services.',
-    ar: 'أحمل بكالوريوس في الذكاء الاصطناعي، وأعمل على بناء الأنظمة الخلفية بلغة Python وإدخال الذكاء الاصطناعي في التطبيقات. طوّرت تخصيصات لأنظمة مؤسسية مبنية على Frappe وERPNext، وشاركت في تطوير تطبيق بـ Django وNext.js يتضمّن ميزات ذكاء اصطناعي، وبنيت منصة داخلية تحوّل صور العقارات إلى فيديوهات تسويقية. ينصبّ تركيزي اليوم على هندسة النماذج اللغوية الكبيرة: أنظمة RAG، والوكلاء الأذكياء، وخدمات FastAPI.'
+    ar: 'مهندس ذكاء اصطناعي، حاصل على بكالوريوس في الذكاء الاصطناعي. أعمل على تطوير الأنظمة الخلفية بلغة Python، ودمج حلول الذكاء الاصطناعي في التطبيقات. عملت على تخصيص أنظمة ERP للمؤسسات، وشاركت في تطوير تطبيق ويب يتضمّن ميزات ذكاء اصطناعي، وطوّرت منصة داخلية تحوّل صور العقارات إلى فيديوهات تسويقية. أركّز حالياً على هندسة النماذج اللغوية الكبيرة، وخاصة أنظمة الاسترجاع المعزّز (RAG) والوكلاء الأذكياء.'
   },
-  availability: { en: 'Open to junior AI engineering and Python backend roles.', ar: 'أبحث عن فرصة بمستوى Junior في هندسة الذكاء الاصطناعي أو تطوير الأنظمة الخلفية بلغة Python.' },
+  availability: { en: 'Open to junior AI engineering and Python backend roles.', ar: 'متاح لوظائف Junior في هندسة الذكاء الاصطناعي وتطوير الأنظمة الخلفية.' },
   cv: { path: './assets/documents/cv.pdf', filename: 'Amjed-Al-Tamimi-CV.pdf' },
   // Replace the placeholder image with your own photo, or set path to '' to hide it.
   photo: { path: './assets/images/profile.webp', alt: 'Amjed Al-Tamimi', position: 'top' },
@@ -39,18 +39,18 @@ export const profile = {
       period: { en: 'Jan – Oct 2026', ar: 'كانون الثاني – تشرين الأول 2026' },
       type: { en: 'Professional experience', ar: 'خبرة عملية' },
       points: [
-        { en: 'Built Python and Frappe customizations for ERPNext workflows, including the Full and Final Settlement process, server-side validation, custom reports and print formats.', ar: 'بنيت تخصيصات على ERPNext بلغة Python وإطار Frappe، منها إجراء المخالصة النهائية للموظفين، والتحقق من صحة البيانات على الخادم، وتقارير ونماذج طباعة مخصّصة.' },
-        { en: 'Contributed across the frontend, backend and AI features of a Django and Next.js application, and supported debugging and releases.', ar: 'شاركت في تطوير تطبيق مبني على Django وNext.js، من الواجهة والخادم وصولاً إلى ميزات الذكاء الاصطناعي، وساعدت في تتبّع الأعطال وإصلاحها وتسليم الإصدارات.' }
+        { en: 'Built Python and Frappe customizations for ERPNext workflows, including the Full and Final Settlement process, server-side validation, custom reports and print formats.', ar: 'تطوير تخصيصات لنظام ERPNext باستخدام Python، شملت إجراءات المخالصة النهائية للموظفين، والتحقق من البيانات، والتقارير ونماذج الطباعة.' },
+        { en: 'Contributed across the frontend, backend and AI features of a Django and Next.js application, and supported debugging and releases.', ar: 'المشاركة في تطوير تطبيق ويب على مستوى الواجهة والخادم وميزات الذكاء الاصطناعي، إلى جانب معالجة الأعطال ودعم تسليم الإصدارات.' }
       ],
       stack: ['Python', 'Frappe', 'ERPNext', 'Django', 'Next.js']
     },
     {
-      role: { en: 'Odoo Developer Intern', ar: 'مطوّر Odoo — تدريب عملي' },
+      role: { en: 'Odoo Developer Intern', ar: 'متدرّب في تطوير Odoo' },
       company: { en: 'FlexOps', ar: 'FlexOps' },
       period: { en: 'Jul – Sep 2024', ar: 'تموز – أيلول 2024' },
-      type: { en: 'Internship', ar: 'تدريب عملي' },
+      type: { en: 'Internship', ar: 'تدريب' },
       points: [
-        { en: 'Built an Odoo module for quotations and coupons that lets sales teams customize quotes and applies discounts automatically within the sales workflow.', ar: 'بنيت وحدة في Odoo لإدارة عروض الأسعار وكوبونات الخصم، تتيح لفريق المبيعات تخصيص العروض وتحسب الخصومات تلقائياً ضمن دورة البيع.' }
+        { en: 'Built an Odoo module for quotations and coupons that lets sales teams customize quotes and applies discounts automatically within the sales workflow.', ar: 'تطوير وحدة لإدارة عروض الأسعار وكوبونات الخصم، تتيح تخصيص العروض واحتساب الخصومات تلقائياً ضمن دورة المبيعات.' }
       ],
       stack: ['Python', 'Odoo ORM', 'XML']
     }
@@ -60,42 +60,42 @@ export const profile = {
   // url is a live demo or project page, repositoryUrl is the source code link.
   projects: [
     {
-      name: { en: 'AI-Powered Visual Content Automation Platform', ar: 'منصة لإنتاج المحتوى التسويقي المرئي بالذكاء الاصطناعي' },
-      context: { en: 'iValue · Internal company project', ar: 'iValue · مشروع داخلي للشركة' },
-      description: { en: 'An internal pipeline that turns real-estate photos into marketing-video content: it analyzes the images, prompts AI models, generates voiceover scripts and captions, and automates content production end to end.', ar: 'منظومة داخلية تأخذ صور العقارات وتخرج منها محتوى فيديو تسويقياً جاهزاً: تحلّل الصور، وتوجّه نماذج الذكاء الاصطناعي، وتولّد نصوص التعليق الصوتي والعناوين، وتؤتمت مراحل الإنتاج كاملة.' },
+      name: { en: 'AI-Powered Visual Content Automation Platform', ar: 'منصة لأتمتة المحتوى التسويقي المرئي بالذكاء الاصطناعي' },
+      context: { en: 'iValue · Internal company project', ar: 'iValue · مشروع داخلي' },
+      description: { en: 'An internal pipeline that turns real-estate photos into marketing-video content: it analyzes the images, prompts AI models, generates voiceover scripts and captions, and automates content production end to end.', ar: 'منصة تحوّل صور العقارات إلى فيديوهات تسويقية بشكل آلي؛ إذ تحلّل الصور، ثم تولّد نصوص التعليق الصوتي والعناوين باستخدام نماذج الذكاء الاصطناعي، وتُنجز مراحل الإنتاج دون تدخّل يدوي.' },
       stack: [{ en: 'Image analysis', ar: 'تحليل الصور' }, { en: 'Prompt engineering', ar: 'هندسة الموجّهات' }, { en: 'Content automation', ar: 'أتمتة المحتوى' }], repositoryUrl: '', url: ''
     },
     {
-      name: { en: 'Real-Time Cheating Detection System', ar: 'نظام لرصد الغش لحظياً بالرؤية الحاسوبية' },
+      name: { en: 'Real-Time Cheating Detection System', ar: 'نظام لكشف الغش لحظياً بالرؤية الحاسوبية' },
       context: { en: 'Graduation project', ar: 'مشروع التخرج' },
-      description: { en: 'A Python computer-vision application that monitors faces, hands and gaze in real time with OpenCV, YOLOv8 and MediaPipe, featuring a PyQt5 desktop interface, SQLite storage and PDF reports generated with ReportLab.', ar: 'تطبيق رؤية حاسوبية بلغة Python يتابع الوجه وحركة اليدين واتجاه النظر لحظياً باستخدام OpenCV وYOLOv8 وMediaPipe، بواجهة مكتبية مبنية بـ PyQt5، ويحفظ النتائج في SQLite ويُصدر تقارير PDF عبر ReportLab.' },
+      description: { en: 'A Python computer-vision application that monitors faces, hands and gaze in real time with OpenCV, YOLOv8 and MediaPipe, featuring a PyQt5 desktop interface, SQLite storage and PDF reports generated with ReportLab.', ar: 'تطبيق مكتبي بلغة Python يرصد حركة الوجه واليدين واتجاه النظر لحظياً باستخدام تقنيات الرؤية الحاسوبية، ويحفظ النتائج في قاعدة بيانات، ويُصدر تقارير بصيغة PDF.' },
       stack: ['Python', 'OpenCV', 'YOLOv8', 'MediaPipe', 'PyQt5', 'SQLite', 'ReportLab'], repositoryUrl: '', url: ''
     }
   ],
   skills: [
-    { name: { en: 'LLM engineering', ar: 'هندسة النماذج اللغوية الكبيرة' }, items: [{ en: 'LLM integration', ar: 'ربط النماذج اللغوية بالتطبيقات' }, 'RAG', 'Embeddings', { en: 'Prompt engineering', ar: 'هندسة الموجّهات' }, { en: 'AI agents', ar: 'الوكلاء الأذكياء' }, 'Milvus'] },
-    { name: { en: 'Languages & web', ar: 'لغات البرمجة والويب' }, items: ['Python', 'JavaScript', 'SQL', 'HTML5', 'CSS3', { en: 'Responsive UI', ar: 'واجهات متجاوبة' }] },
-    { name: { en: 'Backend & databases', ar: 'الأنظمة الخلفية وقواعد البيانات' }, items: ['FastAPI', 'REST APIs', 'PostgreSQL', 'SQLite', { en: 'Data validation', ar: 'التحقق من صحة البيانات' }, { en: 'Workflow automation', ar: 'أتمتة الإجراءات' }] },
-    { name: { en: 'Computer vision & data', ar: 'الرؤية الحاسوبية وتحليل البيانات' }, items: ['OpenCV', 'YOLOv8', 'MediaPipe', 'scikit-learn', 'Pandas', 'Matplotlib'] },
+    { name: { en: 'LLM engineering', ar: 'هندسة النماذج اللغوية الكبيرة' }, items: [{ en: 'LLM integration', ar: 'تكامل النماذج اللغوية' }, 'RAG', 'Embeddings', { en: 'Prompt engineering', ar: 'هندسة الموجّهات' }, { en: 'AI agents', ar: 'الوكلاء الأذكياء' }, 'Milvus'] },
+    { name: { en: 'Languages & web', ar: 'البرمجة والويب' }, items: ['Python', 'JavaScript', 'SQL', 'HTML5', 'CSS3', { en: 'Responsive UI', ar: 'واجهات متجاوبة' }] },
+    { name: { en: 'Backend & databases', ar: 'الأنظمة الخلفية وقواعد البيانات' }, items: ['FastAPI', 'REST APIs', 'PostgreSQL', 'SQLite', { en: 'Data validation', ar: 'التحقق من البيانات' }, { en: 'Workflow automation', ar: 'أتمتة الإجراءات' }] },
+    { name: { en: 'Computer vision & data', ar: 'الرؤية الحاسوبية والبيانات' }, items: ['OpenCV', 'YOLOv8', 'MediaPipe', 'scikit-learn', 'Pandas', 'Matplotlib'] },
     { name: { en: 'Enterprise systems', ar: 'أنظمة المؤسسات' }, items: ['Frappe', 'ERPNext', 'Odoo ORM'] },
     { name: { en: 'Web frameworks', ar: 'أطر تطوير الويب' }, items: ['Django', 'Next.js', { en: 'React (basics)', ar: 'أساسيات React' }] },
-    { name: { en: 'Tools', ar: 'أدوات العمل' }, items: ['Git', 'GitHub', 'Linux', 'VS Code', { en: 'AI coding assistants', ar: 'مساعدات البرمجة الذكية' }] }
+    { name: { en: 'Tools', ar: 'الأدوات' }, items: ['Git', 'GitHub', 'Linux', 'VS Code', { en: 'AI coding assistants', ar: 'أدوات البرمجة بالذكاء الاصطناعي' }] }
   ],
   training: [
     {
       title: { en: 'AI in Action — Practical AI Engineering', ar: 'AI in Action — هندسة الذكاء الاصطناعي التطبيقية' },
-      provider: { en: 'Step by Step Academy · 80 hours · 30 sessions', ar: 'Step by Step Academy · ‏80 ساعة تدريبية على 30 جلسة' },
-      description: { en: 'Intensive hands-on program covering Python and FastAPI AI services, REST APIs, LLM integration and prompt engineering; document ingestion, embeddings and RAG with Milvus, PostgreSQL and MinIO; agent workflows with Langflow and MCP; and LLM observability and evaluation with Langfuse. Includes an integrated capstone project.', ar: 'برنامج تطبيقي مكثّف يتناول بناء خدمات ذكاء اصطناعي بـ Python وFastAPI وواجهات REST، وربط النماذج اللغوية وهندسة الموجّهات، ثم معالجة المستندات والتضمينات وأنظمة RAG باستخدام Milvus وPostgreSQL وMinIO، وسير عمل الوكلاء عبر Langflow وMCP، ومراقبة النماذج وتقييمها بـ Langfuse. يُختتم بمشروع تطبيقي متكامل.' }
+      provider: { en: 'Step by Step Academy · 80 hours · 30 sessions', ar: 'Step by Step Academy · ‏80 ساعة · 30 جلسة' },
+      description: { en: 'Intensive hands-on program covering Python and FastAPI AI services, REST APIs, LLM integration and prompt engineering; document ingestion, embeddings and RAG with Milvus, PostgreSQL and MinIO; agent workflows with Langflow and MCP; and LLM observability and evaluation with Langfuse. Includes an integrated capstone project.', ar: 'برنامج تطبيقي مكثّف في بناء خدمات الذكاء الاصطناعي، يشمل تكامل النماذج اللغوية، وهندسة الموجّهات، وأنظمة الاسترجاع المعزّز وقواعد البيانات المتجهية، وسير عمل الوكلاء، ومراقبة النماذج وتقييمها. يُختتم بمشروع تطبيقي متكامل.' }
     },
     {
       title: { en: 'AI Engineer Core Track: LLM Engineering, RAG, QLoRA, Agents', ar: 'AI Engineer Core Track: LLM Engineering, RAG, QLoRA, Agents' },
       provider: { en: 'Udemy · Ed Donner / Ligency · Completed', ar: 'Udemy · Ed Donner / Ligency · مكتمل' },
-      description: { en: 'Specialized track on building LLM applications: retrieval-augmented generation, fine-tuning with QLoRA and agent workflows.', ar: 'مسار متخصص في بناء تطبيقات النماذج اللغوية الكبيرة، من التوليد المعزّز بالاسترجاع (RAG) إلى الضبط الدقيق بتقنية QLoRA وتصميم سير عمل الوكلاء.' }
+      description: { en: 'Specialized track on building LLM applications: retrieval-augmented generation, fine-tuning with QLoRA and agent workflows.', ar: 'مسار متخصص في بناء تطبيقات النماذج اللغوية الكبيرة، يشمل أنظمة الاسترجاع المعزّز، والضبط الدقيق للنماذج، والوكلاء الأذكياء.' }
     },
     {
       title: { en: 'The Web Developer Bootcamp 2026', ar: 'The Web Developer Bootcamp 2026' },
       provider: { en: 'Udemy · Colt Steele · Completed', ar: 'Udemy · Colt Steele · مكتمل' },
-      description: { en: 'Full-stack web development with HTML, CSS, JavaScript, React, Node.js, Express and MongoDB.', ar: 'تطوير الويب من الواجهة إلى الخادم باستخدام HTML وCSS وJavaScript وReact وNode.js وExpress وMongoDB.' }
+      description: { en: 'Full-stack web development with HTML, CSS, JavaScript, React, Node.js, Express and MongoDB.', ar: 'دورة شاملة في تطوير الويب، من بناء الواجهات إلى الخوادم وقواعد البيانات.' }
     }
   ],
   // All interface labels and section headings are editable here too.
