@@ -6,18 +6,18 @@ export const profile = {
   // Public address of the published site; used for the canonical link and share previews.
   site: { url: 'https://amjedaltamimi.github.io/', shareImage: 'assets/images/og-image.jpg' },
   name: 'Amjed Al-Tamimi',
-  title: { en: 'AI Engineer | Python & FastAPI | LLMs, RAG & Agents', ar: 'مهندس ذكاء اصطناعي | تطوير الأنظمة الخلفية بلغة Python | النماذج اللغوية الكبيرة' },
+  title: { en: 'AI Engineer | Python & FastAPI | LLMs, RAG & Agents', ar: 'مهندس ذكاء اصطناعي | تطوير Backend بلغة Python | النماذج اللغوية الكبيرة' },
   location: { en: 'Amman, Jordan', ar: 'عمّان، الأردن' },
   // Short metadata description; the full summary is displayed in About.
   introduction: {
     en: 'AI engineer with a BSc in Artificial Intelligence and hands-on experience delivering Python enterprise systems and AI-enabled web applications.',
-    ar: 'مهندس ذكاء اصطناعي، أطوّر الأنظمة الخلفية بلغة Python وتطبيقات تعتمد على الذكاء الاصطناعي، ولديّ خبرة عملية في أنظمة إدارة المؤسسات.'
+    ar: 'مهندس ذكاء اصطناعي، أطوّر خدمات Backend بلغة Python وتطبيقات تعتمد على الذكاء الاصطناعي، ولديّ خبرة عملية في أنظمة إدارة المؤسسات.'
   },
   about: {
     en: 'I’m an AI engineer with a BSc in Artificial Intelligence. I build Python backends and AI-powered features, and I’ve delivered work on Frappe/ERPNext enterprise systems and on a Django/Next.js application with AI capabilities. I also built an internal platform that turns real-estate photos into marketing-video content. My current focus is LLM engineering: RAG pipelines, AI agents and FastAPI services.',
-    ar: 'مهندس ذكاء اصطناعي، حاصل على بكالوريوس في الذكاء الاصطناعي. أعمل على تطوير الأنظمة الخلفية بلغة Python، ودمج حلول الذكاء الاصطناعي في التطبيقات. عملت على تخصيص أنظمة ERP للمؤسسات، وشاركت في تطوير تطبيق ويب يتضمّن ميزات ذكاء اصطناعي، وطوّرت منصة داخلية تحوّل صور العقارات إلى فيديوهات تسويقية. أركّز حالياً على هندسة النماذج اللغوية الكبيرة، وخاصة أنظمة الاسترجاع المعزّز (RAG) والوكلاء الأذكياء.'
+    ar: 'مهندس ذكاء اصطناعي، حاصل على بكالوريوس في الذكاء الاصطناعي. أعمل على تطوير خدمات Backend بلغة Python، ودمج حلول الذكاء الاصطناعي في التطبيقات. عملت على تخصيص أنظمة ERP للمؤسسات، وشاركت في تطوير تطبيق ويب يتضمّن ميزات ذكاء اصطناعي، وطوّرت منصة داخلية تحوّل صور العقارات إلى فيديوهات تسويقية. أركّز حالياً على هندسة النماذج اللغوية الكبيرة، وخاصة أنظمة الاسترجاع المعزّز (RAG) والوكلاء الأذكياء.'
   },
-  availability: { en: 'Open to junior AI engineering and Python backend roles.', ar: 'متاح لوظائف Junior في هندسة الذكاء الاصطناعي وتطوير الأنظمة الخلفية.' },
+  availability: { en: 'Open to junior AI engineering and Python backend roles.', ar: 'متاح لوظائف Junior في هندسة الذكاء الاصطناعي وتطوير Backend.' },
   cv: { path: './assets/documents/cv.pdf', filename: 'Amjed-Al-Tamimi-CV.pdf' },
   // Replace the placeholder image with your own photo, or set path to '' to hide it.
   photo: { path: './assets/images/profile.webp', alt: 'Amjed Al-Tamimi', position: 'top' },
@@ -75,7 +75,7 @@ export const profile = {
   skills: [
     { name: { en: 'LLM engineering', ar: 'هندسة النماذج اللغوية الكبيرة' }, items: [{ en: 'LLM integration', ar: 'تكامل النماذج اللغوية' }, 'RAG', 'Embeddings', { en: 'Prompt engineering', ar: 'هندسة الموجّهات' }, { en: 'AI agents', ar: 'الوكلاء الأذكياء' }, 'Milvus'] },
     { name: { en: 'Languages & web', ar: 'البرمجة والويب' }, items: ['Python', 'JavaScript', 'SQL', 'HTML5', 'CSS3', { en: 'Responsive UI', ar: 'واجهات متجاوبة' }] },
-    { name: { en: 'Backend & databases', ar: 'الأنظمة الخلفية وقواعد البيانات' }, items: ['FastAPI', 'REST APIs', 'PostgreSQL', 'SQLite', { en: 'Data validation', ar: 'التحقق من البيانات' }, { en: 'Workflow automation', ar: 'أتمتة الإجراءات' }] },
+    { name: { en: 'Backend & databases', ar: 'Backend وقواعد البيانات' }, items: ['FastAPI', 'REST APIs', 'PostgreSQL', 'SQLite', { en: 'Data validation', ar: 'التحقق من البيانات' }, { en: 'Workflow automation', ar: 'أتمتة الإجراءات' }] },
     { name: { en: 'Computer vision & data', ar: 'الرؤية الحاسوبية والبيانات' }, items: ['OpenCV', 'YOLOv8', 'MediaPipe', 'scikit-learn', 'Pandas', 'Matplotlib'] },
     { name: { en: 'Enterprise systems', ar: 'أنظمة المؤسسات' }, items: ['Frappe', 'ERPNext', 'Odoo ORM'] },
     { name: { en: 'Web frameworks', ar: 'أطر تطوير الويب' }, items: ['Django', 'Next.js', { en: 'React (basics)', ar: 'أساسيات React' }] },
