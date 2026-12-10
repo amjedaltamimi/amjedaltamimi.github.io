@@ -69,3 +69,18 @@
 .eyebrow { letter-spacing: .02em; text-transform: uppercase; font-size: .7rem; }
 html[lang="ar"] .eyebrow { text-transform: none; letter-spacing: 0; font-size: .78rem; }
 .period { display: inline-block; margin-top: .4rem; }
+
+/* Skills: an even grid of groups (1 / 2 / 3 columns). Each group has a title, a hairline and
+   its tags, with the same inner rhythm so rows line up cleanly on desktop. */
+.skills-grid { list-style: none; margin: 0; padding: 0; align-items: stretch; }
+.skills-grid > .skill-card { display: flex; flex-direction: column; padding: clamp(1.1rem, 2vw, 1.5rem); }
+.skill-card h3 {
+  font-size: 1.02rem; line-height: 1.4;
+  padding-block-end: .8rem; margin-block-end: .9rem;
+  border-block-end: 1px solid var(--line);
+}
+.skill-card .tags { margin: 0; gap: .5rem; align-content: flex-start; }
+.skill-card .tags li { font-size: .8rem; padding: .22rem .65rem; }
+@media (min-width: 1000px) {
+  #skills .skills-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+}

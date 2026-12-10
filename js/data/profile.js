@@ -78,14 +78,14 @@ export const profile = {
       stack: ['HTML', 'CSS', 'JavaScript', 'Chart.js', 'Python', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Pydantic', 'JWT'], repositoryUrl: '', url: ''
     }
   ],
+  // Grouped and ordered the way junior AI engineer and Python backend job ads list requirements.
   skills: [
-    { name: { en: 'LLM engineering', ar: 'هندسة النماذج اللغوية الكبيرة' }, items: [{ en: 'LLM integration', ar: 'تكامل النماذج اللغوية' }, 'RAG', 'Embeddings', { en: 'Prompt engineering', ar: 'هندسة الموجّهات' }, { en: 'AI agents', ar: 'الوكلاء الأذكياء' }, 'Milvus'] },
-    { name: { en: 'Languages & web', ar: 'البرمجة والويب' }, items: ['Python', 'JavaScript', 'SQL', 'HTML5', 'CSS3', { en: 'Responsive UI', ar: 'واجهات متجاوبة' }] },
-    { name: { en: 'Backend & databases', ar: 'Backend وقواعد البيانات' }, items: ['FastAPI', 'REST APIs', 'PostgreSQL', 'SQLite', { en: 'Data validation', ar: 'التحقق من البيانات' }, { en: 'Workflow automation', ar: 'أتمتة الإجراءات' }] },
-    { name: { en: 'Computer vision & data', ar: 'الرؤية الحاسوبية والبيانات' }, items: ['OpenCV', 'YOLOv8', 'MediaPipe', 'scikit-learn', 'Pandas', 'Matplotlib'] },
-    { name: { en: 'Enterprise systems', ar: 'أنظمة المؤسسات' }, items: ['Frappe', 'ERPNext', 'Odoo ORM'] },
-    { name: { en: 'Web frameworks', ar: 'أطر تطوير الويب' }, items: ['Django', 'Next.js', { en: 'React (basics)', ar: 'أساسيات React' }] },
-    { name: { en: 'Tools', ar: 'الأدوات' }, items: ['Git', 'GitHub', 'Linux', 'VS Code', { en: 'AI coding assistants', ar: 'أدوات البرمجة بالذكاء الاصطناعي' }] }
+    { name: { en: 'AI & LLM engineering', ar: 'هندسة الذكاء الاصطناعي والنماذج اللغوية' }, items: [{ en: 'LLM API integration', ar: 'ربط النماذج اللغوية عبر API' }, { en: 'Prompt engineering', ar: 'هندسة الموجّهات' }, 'RAG', { en: 'Embeddings & vector search', ar: 'التضمينات والبحث المتجهي' }, { en: 'AI agents', ar: 'الوكلاء الأذكياء' }, 'MCP', { en: 'Fine-tuning (QLoRA)', ar: 'الضبط الدقيق (QLoRA)' }, 'Langflow', 'Langfuse'] },
+    { name: { en: 'Backend & APIs', ar: 'تطوير Backend وواجهات API' }, items: ['Python', 'FastAPI', 'REST APIs', 'Django', 'Frappe / ERPNext', 'Odoo'] },
+    { name: { en: 'Databases & storage', ar: 'قواعد البيانات والتخزين' }, items: ['SQL', 'PostgreSQL', 'SQLite', { en: 'Milvus (vector DB)', ar: 'Milvus (قاعدة متجهية)' }, { en: 'MinIO (object storage)', ar: 'MinIO (تخزين الملفات)' }] },
+    { name: { en: 'Machine learning & computer vision', ar: 'تعلّم الآلة والرؤية الحاسوبية' }, items: ['scikit-learn', 'Pandas', 'Matplotlib', 'OpenCV', 'YOLOv8', 'MediaPipe'] },
+    { name: { en: 'Frontend', ar: 'تطوير الواجهات' }, items: ['JavaScript', 'HTML5', 'CSS3', { en: 'React (basics)', ar: 'أساسيات React' }, 'Next.js', { en: 'Responsive design', ar: 'التصميم المتجاوب' }] },
+    { name: { en: 'Tools & workflow', ar: 'الأدوات وبيئة العمل' }, items: ['Git', 'GitHub', 'Linux', 'VS Code', { en: 'AI coding assistants', ar: 'أدوات البرمجة بالذكاء الاصطناعي' }] }
   ],
   training: [
     {
