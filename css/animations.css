@@ -581,8 +581,9 @@ h2.sr { translate: 0 14px; }
 
 /* Live code editor: types the markup, text and style of each block as it is built. */
 .build-editor {
-  position: absolute; left: 16px; bottom: max(16px, env(safe-area-inset-bottom));
-  width: min(340px, calc(100vw - 180px)); border-radius: 10px; overflow: hidden;
+  /* Bottom center on every screen; phones sit it above the Skip button. */
+  position: absolute; left: 50%; translate: -50% 0; bottom: max(16px, env(safe-area-inset-bottom));
+  width: min(460px, calc(100vw - 32px)); border-radius: 10px; overflow: hidden;
   background: color-mix(in srgb, #111214 92%, transparent); color: #c9cbcf;
   border: 1px solid #ffffff1a; box-shadow: 0 12px 30px #0006;
   backdrop-filter: blur(6px); transition: opacity .35s ease, transform .5s cubic-bezier(.2,.8,.2,1);
@@ -592,17 +593,24 @@ h2.sr { translate: 0 14px; }
 .build-editor-bar i { width: 8px; height: 8px; border-radius: 50%; background: #5a5d62; }
 .build-editor-bar span { margin-left: 6px; font: 500 10.5px/1 ui-monospace, Consolas, monospace; color: #8b8f94; }
 .build-editor-code {
-  margin: 0; padding: 9px 12px 11px; min-height: 118px;
+  margin: 0; padding: 9px 12px 11px; min-height: 135px;
   font: 11.5px/1.6 ui-monospace, SFMono-Regular, Consolas, monospace; white-space: pre; overflow: hidden;
 }
 .build-editor-code .ln { display: block; unicode-bidi: plaintext; text-align: left; overflow: hidden; text-overflow: ellipsis; }
-.build-editor-code .tag { color: #9aa4b1; }
-.build-editor-code .str { color: #eceef0; }
-.build-editor-code .css { color: #b7b9bd; font-style: italic; }
+.build-editor-code .open, .build-editor-code .close { color: #7c8087; }
+.build-editor-code .node { color: #aeb3ba; }
+.build-editor-code .node.done { color: #f1f2f3; }
 .build-editor-code .caret {
   display: inline-block; width: 6px; height: 12px; margin-left: 1px; vertical-align: -2px;
   background: #eceef0; animation: caret-blink 1s steps(1) infinite;
 }
 @keyframes caret-blink { 50% { opacity: 0; } }
-@media (max-width: 700px) { .build-editor { display: none; } .build-grid { background-size: 24px 24px; } }
+@media (max-width: 700px) {
+  .build-editor { bottom: calc(max(13px, env(safe-area-inset-bottom)) + 48px); border-radius: 9px; }
+  .build-editor-bar { padding: 6px 9px; }
+  .build-editor-code { font-size: 10.5px; line-height: 1.55; padding: 7px 10px 9px; min-height: 92px; }
+  .build-grid { background-size: 24px 24px; }
+}
 @media (prefers-reduced-motion: reduce) { .build-grid, .build-select, .build-editor { display: none; } }
+/* Very narrow phones raise the Skip button; keep the editor above it. */
+@media (max-width: 380px) { .build-editor { bottom: calc(max(13px, env(safe-area-inset-bottom)) + 100px); } }

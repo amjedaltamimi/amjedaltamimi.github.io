@@ -116,19 +116,50 @@ function visible(el) {
   return r.bottom>0 && r.top<innerHeight;
 }
 // Live code editor and design-tool selection: they show what each block is made of while it is built.
-let editorCode=null, selectBox=null, selectLabel='', lines=[], lastCode='';
+let editorCode=null, selectBox=null, selectLabel='', lines=[], lastCode='', openChain=[];
 const escapeCode=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function describe(el) {
   const tag=(el.tagName||'div').toLowerCase();
   const cls=typeof el.className==='string'?el.className.split(/\s+/).find(c=>c&&!c.startsWith('build-')&&!c.startsWith('sr')):'';
   return {tag,cls:cls||''};
 }
-function pushLine(kind,text,now) { lines.push({kind,text,start:now}); if (lines.length>6) lines.shift(); }
+// The editor grows a DOM tree: landmark ancestors open once, each built block becomes a node
+// under them, its text fills in when it is written, and closing tags appear when the build moves on.
+const TYPE_MS=9, LANDMARKS=/^(header|main|section|footer|article|ul|ol|details|nav)$/;
+function openTag(el) {
+  const {tag,cls}=describe(el), id=el.id?` id="${el.id}"`:'';
+  return `<${tag}${id}${!id&&cls?` class="${cls}"`:''}>`;
+}
+function chainOf(el) {
+  const chain=[];
+  for (let node=el.parentElement; node&&node.tagName&&node.tagName!=='BODY'; node=node.parentElement)
+    if (LANDMARKS.test(node.tagName.toLowerCase())) chain.unshift(node);
+  return chain;
+}
+function setText(line,text,now) {
+  // Keep what is already typed and continue typing from there.
+  const shown=Math.min(line.text.length,Math.floor((now-line.start)/TYPE_MS));
+  line.start=now-shown*TYPE_MS; line.text=text;
+}
+function addLine(depth,text,kind,now) {
+  const line={depth,text,kind,start:now}; lines.push(line);
+  if (lines.length>40) lines.shift();
+  return line;
+}
+function treeNode(el,now) {
+  const chain=chainOf(el);
+  while (openChain.length&&!chain.includes(openChain.at(-1))) {
+    const closed=openChain.pop(); addLine(openChain.length,`</${describe(closed).tag}>`,'close',now);
+  }
+  chain.forEach((node,depth)=>{ if (!openChain.includes(node)) { openChain.push(node); addLine(depth,openTag(node),'open',now); } });
+  return addLine(chain.length,openTag(el),'node',now);
+}
+function visibleLines() { return matchMedia?.('(max-width: 700px)').matches?5:7; }
 function renderEditor(now) {
   if (!editorCode) return;
-  const html=lines.map((l,i)=>{
-    const last=i===lines.length-1, n=last?Math.min(l.text.length,Math.floor((now-l.start)/11)):l.text.length;
-    return `<span class="ln ${l.kind}">${escapeCode(l.text.slice(0,n))}${last?'<i class="caret"></i>':''}</span>`;
+  const html=lines.slice(-visibleLines()).map(l=>{
+    const n=Math.min(l.text.length,Math.floor((now-l.start)/TYPE_MS)), typing=n<l.text.length;
+    return `<span class="ln ${l.kind}${l.done?' done':''}">${'  '.repeat(l.depth)}${escapeCode(l.text.slice(0,n))}${typing?'<i class="caret"></i>':''}</span>`;
   }).join('');
   if (html!==lastCode) { editorCode.innerHTML=html; lastCode=html; }
 }
@@ -164,9 +195,10 @@ function begin(el,phase,now) {
   const dur=durations[phase]*clamp(Math.sqrt((size||0)/900),1,1.35);
   slots[phase]={el,start:now,dur,from:positions.get(cursors[phase])||null,clicked:false};
   const {tag,cls}=describe(el);
-  if (phase===0) pushLine('tag',`<${tag}${cls?` class="${cls}"`:''}>`,now);
-  if (phase===1) { const words=(el.textContent||'').replace(/\s+/g,' ').trim(); if (words) pushLine('str',`  ${words.slice(0,34)}${words.length>34?'…':''}`,now); }
-  if (phase===2) pushLine('css',`.${cls||tag} { ${/^(h\d|p|span|li|ul|a)$/.test(tag)?'color: var(--text);':'background: var(--surface);'} }`,now);
+  if (phase===0) el.__treeLine=treeNode(el,now);
+  const line=el.__treeLine;
+  if (line&&phase===1) { const words=(el.textContent||'').replace(/\s+/g,' ').trim(); setText(line,`${openTag(el)}${words.slice(0,28)}${words.length>28?'…':''}</${tag}>`,now); }
+  if (line&&phase===2) line.done=true;
   if (phase===1) { el.classList.remove('build-pending'); el.classList.add('build-draft'); el.style.setProperty('--write-progress','0%'); }
   if (phase===2) {
     el.classList.remove('build-draft'); el.style.removeProperty('--write-progress'); el.classList.add('build-paint'); el.style.setProperty('--draft-gray','1');
@@ -287,7 +319,7 @@ export function initializeAnimations({reset=false}={}) {
   targets=allTargets.filter(isActive);
   stage=createBuildStage(document.documentElement.lang);cursors=[...stage.querySelectorAll('[data-cursor]')];keyboard=stage.querySelector('.build-keyboard');door=stage.querySelector('.build-door');trace=stage.querySelector('.build-trace path');
   stage.querySelector('.build-skip').addEventListener('click',skip);
-  editorCode=stage.querySelector('.build-editor-code')||null; selectBox=stage.querySelector('.build-select')||null; lines=[]; lastCode=''; selectLabel='';
+  editorCode=stage.querySelector('.build-editor-code')||null; selectBox=stage.querySelector('.build-select')||null; lines=[]; openChain=[]; lastCode=''; selectLabel='';
   // The whole page is queued in document order; no scrolling is needed to build it.
   queue=targets.filter(el=>!built.has(el.dataset.buildKey));
   queue.forEach(el=>el.classList.add('build-pending'));
