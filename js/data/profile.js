@@ -54,6 +54,16 @@ export const profile = {
         { en: 'Built an Odoo module for quotations and coupons that lets sales teams customize quotes and applies discounts automatically within the sales workflow.', ar: 'تطوير وحدة لإدارة عروض الأسعار وكوبونات الخصم، تتيح تخصيص العروض واحتساب الخصومات تلقائياً ضمن دورة المبيعات.' }
       ],
       stack: ['Python', 'Odoo ORM', 'XML']
+    },
+    {
+      role: { en: 'Data Preparation for AI Training', ar: 'تجهيز البيانات لتدريب نماذج الذكاء الاصطناعي' },
+      company: { en: 'Self-employed', ar: 'لحسابي الخاص' },
+      period: { en: '2023', ar: '2023' },
+      type: { en: 'Freelance', ar: 'عمل حر' },
+      points: [
+        { en: 'Cleaned and prepared datasets for machine-learning model training: removing duplicates and errors, fixing inconsistent records and organizing the data into a training-ready format.', ar: 'تنظيف البيانات وتجهيزها لتدريب نماذج تعلّم الآلة: إزالة التكرار والأخطاء، ومعالجة السجلات غير المتسقة، وتنظيم البيانات بصيغة جاهزة للتدريب.' }
+      ],
+      stack: [{ en: 'Data cleaning', ar: 'تنظيف البيانات' }, { en: 'Data preparation', ar: 'تجهيز البيانات' }, { en: 'Training datasets', ar: 'بيانات التدريب' }]
     }
   ],
   // Duplicate a project object to add a project. The first six appear on the home page.
