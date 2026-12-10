@@ -4,6 +4,7 @@ import { icon } from './utils/icons.js';
 import { readPreference, savePreference } from './utils/storage.js';
 import { initializeNavigation } from './navigation.js';
 import { initializeAnimations } from './animations.js';
+import { initializeScrollMotion } from './scroll-motion.js';
 
 // Application entry point: manage preferences and refresh the UI on language changes.
 const root = document.documentElement;
@@ -33,6 +34,7 @@ function render(resetAnimation = false) {
   root.classList.add('js-enabled');
   initializeNavigation();
   initializeAnimations({ reset: resetAnimation });
+  initializeScrollMotion();
   document.getElementById('theme-toggle').addEventListener('click', () => {
     theme = theme === 'dark' ? 'light' : 'dark';
     savePreference('theme', theme);

@@ -19,7 +19,7 @@ let queue = [], slots = [null,null,null];
 let introStart = null, opening = true;
 const positions = new WeakMap();
 // Each worker handles one phase; the pipeline overlaps phases for different blocks.
-export const timings = { draw: 360, write: 220, paint: 340, exit: 640, close: 440, open: 520, emerge: 420, settle: 480, rest: 900 };
+export const timings = { draw: 700, write: 520, paint: 600, exit: 640, close: 440, open: 520, emerge: 420, settle: 480, rest: 900 };
 const durations = [timings.draw,timings.write,timings.paint];
 const sleep = ms => new Promise(resolve=>setTimeout(resolve,ms));
 const clamp = (n,min,max)=>Math.max(min,Math.min(max,n));
@@ -49,8 +49,11 @@ function destination(i) { return currentDock().cursors[i]; }
 function park(cursor,i) {
   const to=destination(i), from=positions.get(cursor)||to;
   cursor.classList.toggle('is-compact',to.compact);
-  const p=interpolate(from,to,.16);
-  position(cursor,Math.abs(p.x-to.x)<.5?to.x:p.x,Math.abs(p.y-to.y)<.5?to.y:p.y);
+  // Glide back at a human speed instead of snapping a big fraction of the distance at once.
+  const dx=to.x-from.x, dy=to.y-from.y, dist=Math.hypot(dx,dy);
+  const step=Math.min(26,Math.max(dist*.18,1.5));
+  if (dist<=step) return position(cursor,to.x,to.y);
+  position(cursor,from.x+dx/dist*step,from.y+dy/dist*step);
 }
 function placeKeyboard(dock=currentDock(), progress=1, origin=null) {
   keyboard.classList.toggle('is-compact',dock.compact);
@@ -110,15 +113,33 @@ function visible(el) {
   const r=el.getBoundingClientRect();
   return r.bottom>0 && r.top<innerHeight;
 }
-function click(cursor) { cursor.querySelector('.build-click')?.animate?.([{opacity:.8,transform:'scale(.3)'},{opacity:0,transform:'scale(2)'}],{duration:230}); }
+function click(cursor) {
+  cursor.querySelector('.build-click')?.animate?.([{opacity:.8,transform:'scale(.3)'},{opacity:0,transform:'scale(2)'}],{duration:230});
+  // A real click briefly presses the pointer down.
+  cursor.classList.add('is-pressing'); setTimeout(()=>cursor.classList.remove('is-pressing'),120);
+}
+// Human-like motion helpers: eased travel on a slight curve, and slowing into corners.
+const smooth=t=>t*t*(3-2*t);
+const APPROACH=.3;
+function reach(from,to,t,bend) {
+  const e=smooth(t), dx=to.x-from.x, dy=to.y-from.y, len=Math.hypot(dx,dy)||1, off=Math.sin(Math.PI*e)*Math.min(bend,len*.25);
+  return {x:from.x+dx*e-dy/len*off, y:from.y+dy*e+dx/len*off};
+}
+function cornerEase(r,p) {
+  const per=2*(r.width+r.height)||1, stops=[0,r.width/per,(r.width+r.height)/per,(2*r.width+r.height)/per,1];
+  for (let k=0;k<4;k++) if (p<=stops[k+1]) { const a=stops[k],b=stops[k+1]; return a+(b-a)*smooth(b>a?(p-a)/(b-a):1); }
+  return 1;
+}
 function begin(el,phase,now) {
-  slots[phase]={el,start:now};
-  if (phase===1) { el.classList.remove('build-pending'); el.classList.add('build-draft'); el.style.setProperty('--write-progress','0%'); click(cursors[1]); }
+  // Bigger blocks take longer, so the hand keeps a believable speed.
+  const box=el.getBoundingClientRect?.()||{width:0,height:0}, size=phase===0?box.width+box.height:box.width;
+  const dur=durations[phase]*clamp(Math.sqrt((size||0)/700),1,1.9);
+  slots[phase]={el,start:now,dur,from:positions.get(cursors[phase])||null,clicked:false};
+  if (phase===1) { el.classList.remove('build-pending'); el.classList.add('build-draft'); el.style.setProperty('--write-progress','0%'); }
   if (phase===2) {
     el.classList.remove('build-draft'); el.style.removeProperty('--write-progress'); el.classList.add('build-paint'); el.style.setProperty('--draft-gray','1');
     // The swatch uses the current theme's actual accent token, not a fixed cursor color.
     cursors[2].style.setProperty('--paint-color',getComputedStyle(el).getPropertyValue('--accent').trim());
-    click(cursors[2]);
   }
 }
 function advance(now) {
@@ -128,7 +149,7 @@ function advance(now) {
     if (built.has(task.el.dataset.buildKey)) { slots[phase]=null; continue; }
     if (!isActive(task.el)) { slots[phase]=null; continue; }
     if (!visible(task.el)) { reveal(task.el); save(); slots[phase]=null; continue; }
-    if (now-task.start<durations[phase]) continue;
+    if (now-task.start<(task.dur||durations[phase])) continue;
     if (phase===2) { reveal(task.el); save(); slots[phase]=null; }
     else if (!slots[phase+1]) { slots[phase]=null; begin(task.el,phase+1,now); }
   }
@@ -147,20 +168,29 @@ function drawFrame(now) {
   slots.forEach((task,i)=>{
     const cursor=cursors[i]; cursor.classList.toggle('is-idle',!task);
     if (!task) return park(cursor,i);
-    const el=task.el,r=el.getBoundingClientRect(),p=clamp((now-task.start)/durations[i],0,1);
+    const el=task.el,r=el.getBoundingClientRect(),raw=clamp((now-task.start)/(task.dur||durations[i]),0,1);
+    // The first part of each job is the hand travelling to the block; the rest is the work itself.
+    const p=clamp((raw-APPROACH)/(1-APPROACH),0,1), radius=parseFloat(getComputedStyle(el).borderTopLeftRadius)||0;
+    let at;
     if (i===0) {
-      const radius=parseFloat(getComputedStyle(el).borderTopLeftRadius)||0;
-      const outline=traceRectangle(r,p,radius);
-      paths.push(outline.path); position(cursor,outline.x,outline.y);
+      const outline=traceRectangle(r,cornerEase(r,p),radius);
+      if (p>0) paths.push(outline.path);
+      at=outline;
     } else if (i===1) {
-      paths.push(traceRectangle(r,1,parseFloat(getComputedStyle(el).borderTopLeftRadius)||0).path);
+      paths.push(traceRectangle(r,1,radius).path);
       el.style.setProperty('--write-progress',`${p*100}%`);
-      position(cursor,r.left+Math.min(16,r.width/4)+(document.documentElement.dir==='rtl'?1-p:p)*Math.max(0,r.width-32),clamp(r.top+18,8,innerHeight-30));
+      const e=smooth(p), across=document.documentElement.dir==='rtl'?1-e:e;
+      at={x:r.left+Math.min(16,r.width/4)+across*Math.max(0,r.width-32),y:clamp(r.top+18+Math.sin(p*Math.PI*6)*1.5,8,innerHeight-30)};
     } else {
-      // Color is applied progressively while the paint cursor sweeps across the actual block.
+      // Color is applied progressively while the brush sweeps over the block in back-and-forth strokes.
       el.style.setProperty('--draft-gray',String(1-p));
-      position(cursor,r.left+Math.min(12,r.width/4)+p*Math.max(0,r.width-24),clamp(r.top+Math.min(r.height*.5,70),8,innerHeight-30));
+      const strokes=3, k=p*strokes, local=k-Math.floor(k), down=Math.floor(k)%2===0?local:1-local;
+      const top=clamp(r.top+14,8,innerHeight-30), bottom=clamp(r.bottom-14,top,innerHeight-30);
+      at={x:r.left+Math.min(12,r.width/4)+p*Math.max(0,r.width-24),y:top+smooth(down)*(bottom-top)};
     }
+    if (raw<APPROACH&&task.from) at=reach(task.from,i===0?traceRectangle(r,0,radius):at,raw/APPROACH,40);
+    else if (!task.clicked) { task.clicked=true; click(cursor); }
+    position(cursor,at.x,at.y);
   });
   trace.setAttribute('d',paths.join(' '));
   if (now-lastKey>85) {

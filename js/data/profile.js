@@ -69,7 +69,13 @@ export const profile = {
       name: { en: 'Real-Time Cheating Detection System', ar: 'نظام لكشف الغش لحظياً بالرؤية الحاسوبية' },
       context: { en: 'Graduation project', ar: 'مشروع التخرج' },
       description: { en: 'A Python computer-vision application that monitors faces, hands and gaze in real time with OpenCV, YOLOv8 and MediaPipe, featuring a PyQt5 desktop interface, SQLite storage and PDF reports generated with ReportLab.', ar: 'تطبيق مكتبي بلغة Python يرصد حركة الوجه واليدين واتجاه النظر لحظياً باستخدام تقنيات الرؤية الحاسوبية، ويحفظ النتائج في قاعدة بيانات، ويُصدر تقارير بصيغة PDF.' },
-      stack: ['Python', 'OpenCV', 'YOLOv8', 'MediaPipe', 'PyQt5', 'SQLite', 'ReportLab'], repositoryUrl: '', url: ''
+      stack: ['Python', 'OpenCV', 'YOLOv8', 'MediaPipe', 'PyQt5', 'SQLite', 'ReportLab'], repositoryUrl: 'https://github.com/amjedaltamimi/cheating-detection-system', url: ''
+    },
+    {
+      name: { en: 'Masrofi — Personal Finance Manager', ar: 'مصروفي — إدارة المصروف الشخصي' },
+      context: { en: 'Personal project · In progress', ar: 'مشروع شخصي · قيد التطوير' },
+      description: { en: 'A personal finance manager that brings accounts, income and expenses together in one place, with a dashboard showing total balance, income and spending. The interface is in progress, with the backend planned next.', ar: 'تطبيق يجمع الحسابات والدخل والمصروفات في مكان واحد، مع لوحة تعرض الرصيد الكلي وإجمالي الدخل والمصروف. العمل جارٍ حالياً على الواجهة، والـ Backend هو المرحلة التالية.' },
+      stack: ['HTML', { en: 'Personal finance', ar: 'إدارة مالية' }, { en: 'Dashboard', ar: 'لوحة متابعة' }], repositoryUrl: '', url: ''
     }
   ],
   skills: [

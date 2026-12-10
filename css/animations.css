@@ -110,8 +110,20 @@ html[dir="rtl"] [data-reveal].build-draft {
   height: 7px;
 }
 .build-cursor svg {
-  filter: drop-shadow(0 0 5px var(--builder-color))
-    drop-shadow(0 0 11px var(--builder-color)) drop-shadow(0 2px 3px #0005);
+  /* A real pointer: solid fill, thin white outline and a soft contact shadow, no glow. */
+  filter: drop-shadow(0 1px 1.5px #0007) drop-shadow(0 3px 6px #0003);
+  transform-origin: 3px 2px;
+  transition: transform 90ms ease-out;
+}
+.build-cursor.is-pressing svg { transform: scale(.84); }
+/* Resting hands are never perfectly still. */
+.build-cursor.is-idle svg { animation: hand-drift 3.4s ease-in-out infinite; }
+.builder-1.is-idle svg { animation-delay: -1.1s; animation-duration: 3.9s; }
+.builder-2.is-idle svg { animation-delay: -2.3s; animation-duration: 3.1s; }
+@keyframes hand-drift {
+  0%, 100% { translate: 0 0; }
+  30% { translate: 1px -1px; }
+  65% { translate: -1px 1px; }
 }
 .build-cursor span {
   margin-top: 17px;
@@ -122,9 +134,7 @@ html[dir="rtl"] [data-reveal].build-draft {
   font: 600 10px/1.1 var(--font-en);
   padding: 4px 7px;
   white-space: nowrap;
-  box-shadow:
-    0 0 12px color-mix(in srgb, var(--builder-color) 42%, transparent),
-    0 2px 9px #0002;
+  box-shadow: 0 1px 2px #0004, 0 4px 10px #0002;
 }
 .build-click {
   position: absolute;
@@ -277,8 +287,7 @@ html[dir="rtl"] [data-reveal].build-draft {
 @keyframes term-caret { 50% { border-color: transparent; } }
 /* Workers glow brighter while they are in flight. */
 .build-cursor.is-flying svg {
-  filter: drop-shadow(0 0 7px var(--builder-color)) drop-shadow(0 0 18px var(--builder-color))
-    drop-shadow(0 0 28px var(--builder-color));
+  filter: drop-shadow(0 2px 2px #0006) drop-shadow(0 8px 14px #0004);
 }
 .build-cursor.is-flying span { opacity: 0; }
 /* Hide the physical door and keep the glowing portal. */
@@ -515,4 +524,22 @@ html[dir="rtl"] [data-reveal].build-draft {
     filter: none !important;
     clip-path: none !important;
   }
+}
+
+/* Scroll motion (separate from the build cursors). */
+.scroll-progress {
+  position: fixed; inset: 0 0 auto; height: 2px; z-index: 60; pointer-events: none;
+  background: var(--accent); transform: scaleX(0); transform-origin: left;
+}
+html[dir="rtl"] .scroll-progress { transform-origin: right; }
+.sr {
+  opacity: 0; translate: 0 28px; filter: blur(4px);
+  transition: opacity .7s cubic-bezier(.2,.7,.2,1), translate .7s cubic-bezier(.2,.7,.2,1), filter .7s ease;
+  transition-delay: var(--sr-delay, 0ms);
+}
+h2.sr { translate: 0 14px; }
+.sr.sr-in { opacity: 1; translate: 0 0; filter: none; }
+@media (prefers-reduced-motion: reduce) {
+  .sr { opacity: 1; translate: none; filter: none; transition: none; }
+  .scroll-progress { display: none; }
 }
