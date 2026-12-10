@@ -12,7 +12,7 @@ function progress() {
 }
 
 function arm() {
-  const items = [...document.querySelectorAll('main section:not(.hero) h2, main [data-reveal]')];
+  const items = [...document.querySelectorAll('main section:not(.hero) h2, main [data-reveal]:not([data-build-detail])')];
   observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;

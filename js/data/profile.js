@@ -74,8 +74,8 @@ export const profile = {
     {
       name: { en: 'Masrofi — Personal Finance Manager', ar: 'مصروفي — إدارة المصروف الشخصي' },
       context: { en: 'Personal project · In progress', ar: 'مشروع شخصي · قيد التطوير' },
-      description: { en: 'A personal finance manager that brings accounts, income and expenses together in one place, with a dashboard showing total balance, income and spending. The interface is in progress, with the backend planned next.', ar: 'تطبيق يجمع الحسابات والدخل والمصروفات في مكان واحد، مع لوحة تعرض الرصيد الكلي وإجمالي الدخل والمصروف. العمل جارٍ حالياً على الواجهة، والـ Backend هو المرحلة التالية.' },
-      stack: ['HTML', { en: 'Personal finance', ar: 'إدارة مالية' }, { en: 'Dashboard', ar: 'لوحة متابعة' }], repositoryUrl: '', url: ''
+      description: { en: 'A personal finance manager that brings accounts, income and expenses together in one place. A dashboard shows total balance, income and spending with charts. The interface is built in HTML, CSS and JavaScript; the next stage is a FastAPI backend with a PostgreSQL database, SQLAlchemy models, Pydantic validation and JWT sign-in.', ar: 'تطبيق يجمع الحسابات والدخل والمصروفات في مكان واحد، مع لوحة تعرض الرصيد الكلي وإجمالي الدخل والمصروف برسوم بيانية. الواجهة مبنية بـ HTML وCSS وJavaScript، والمرحلة التالية بناء الـ Backend باستخدام FastAPI وقاعدة بيانات PostgreSQL، مع SQLAlchemy للتعامل مع البيانات، وPydantic للتحقق منها، وتسجيل دخول آمن عبر JWT.' },
+      stack: ['HTML', 'CSS', 'JavaScript', 'Chart.js', 'Python', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Pydantic', 'JWT'], repositoryUrl: '', url: ''
     }
   ],
   skills: [

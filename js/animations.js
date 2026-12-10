@@ -34,6 +34,8 @@ function clearStage() {
   generation++; cancelAnimationFrame(frame); frame=0;
   stage?.remove(); stage=null; queue=[]; slots=[null,null,null]; doneSince=null;
   document.documentElement.classList?.remove('is-building');
+  // Panels opened only so the build could reach them go back to their collapsed state.
+  document.querySelectorAll?.('details[data-build-opened]').forEach(d=>{if(d.dataset) delete d.dataset.buildOpened; d.open=false;});
 }
 function skip() { skipped=true; markAll(); finished=true; ending=false; clearStage(); save(); }
 function position(cursor,x,y) {
@@ -243,9 +245,11 @@ export function initializeAnimations({reset=false}={}) {
   const allTargets=[...document.querySelectorAll('[data-reveal]')];
   const counts=new Map();
   for(const el of allTargets){const section=el.closest('section');const group=section?.id||(section?.classList.contains('hero')?'hero':el.closest('header')?'header':el.closest('footer')?'footer':'archive');const i=counts.get(group)||0;counts.set(group,i+1);el.dataset.buildKey=`${group}:${i}`;}
+  if(skipped||motion.matches||!('animate'in Element.prototype)){targets=allTargets.filter(isActive);skip();return;}
+  if(finished){targets=allTargets.filter(isActive);markAll();return;}
+  // The first build covers everything, including the collapsed project details.
+  document.querySelectorAll?.('details.card-disclosure:not([open])').forEach(d=>{d.dataset.buildOpened='';d.open=true;});
   targets=allTargets.filter(isActive);
-  if(skipped||motion.matches||!('animate'in Element.prototype)){skip();return;}
-  if(finished){markAll();return;}
   stage=createBuildStage(document.documentElement.lang);cursors=[...stage.querySelectorAll('[data-cursor]')];keyboard=stage.querySelector('.build-keyboard');door=stage.querySelector('.build-door');trace=stage.querySelector('.build-trace path');
   stage.querySelector('.build-skip').addEventListener('click',skip);
   // The whole page is queued in document order; no scrolling is needed to build it.
