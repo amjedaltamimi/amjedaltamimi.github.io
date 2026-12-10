@@ -543,3 +543,66 @@ h2.sr { translate: 0 14px; }
   .sr { opacity: 1; translate: none; filter: none; transition: none; }
   .scroll-progress { display: none; }
 }
+
+/* Construction grid: a faint blueprint behind the work, gone once the site is finished. */
+.build-grid {
+  position: absolute; inset: 0; pointer-events: none; opacity: .5;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--draft-line) 14%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--draft-line) 14%, transparent) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse at center, #000 35%, transparent 85%);
+  transition: opacity .6s ease;
+}
+.build-opening .build-grid { opacity: 0; }
+.build-ending .build-grid, .build-ending .build-select, .build-ending .build-editor { opacity: 0; transition: opacity .35s ease; }
+
+/* Design-tool selection around the block being drawn: dashed frame, corner handles, name and size. */
+.build-select {
+  position: absolute; pointer-events: none; opacity: 0;
+  border: 1px dashed var(--draft-line); border-radius: 4px;
+  transition: opacity .15s ease, left .18s cubic-bezier(.2,.8,.2,1), top .18s cubic-bezier(.2,.8,.2,1), width .18s ease, height .18s ease;
+}
+.build-select.is-on { opacity: 1; }
+.build-select i {
+  position: absolute; width: 7px; height: 7px; background: var(--surface);
+  border: 1.5px solid var(--draft-line); border-radius: 1px;
+}
+.build-select i:nth-child(1) { left: -4px; top: -4px; }
+.build-select i:nth-child(2) { right: -4px; top: -4px; }
+.build-select i:nth-child(3) { left: -4px; bottom: -4px; }
+.build-select i:nth-child(4) { right: -4px; bottom: -4px; }
+.build-select b {
+  position: absolute; left: -1px; bottom: calc(100% + 6px); white-space: nowrap;
+  font: 600 10.5px/1 ui-monospace, SFMono-Regular, Consolas, monospace;
+  padding: 4px 6px; border-radius: 4px; background: var(--accent); color: var(--accent-ink);
+  direction: ltr;
+}
+
+/* Live code editor: types the markup, text and style of each block as it is built. */
+.build-editor {
+  position: absolute; left: 16px; bottom: max(16px, env(safe-area-inset-bottom));
+  width: min(340px, calc(100vw - 180px)); border-radius: 10px; overflow: hidden;
+  background: color-mix(in srgb, #111214 92%, transparent); color: #c9cbcf;
+  border: 1px solid #ffffff1a; box-shadow: 0 12px 30px #0006;
+  backdrop-filter: blur(6px); transition: opacity .35s ease, transform .5s cubic-bezier(.2,.8,.2,1);
+}
+.build-opening .build-editor { opacity: 0; transform: translateY(14px); }
+.build-editor-bar { display: flex; align-items: center; gap: 5px; padding: 7px 10px; border-bottom: 1px solid #ffffff12; }
+.build-editor-bar i { width: 8px; height: 8px; border-radius: 50%; background: #5a5d62; }
+.build-editor-bar span { margin-left: 6px; font: 500 10.5px/1 ui-monospace, Consolas, monospace; color: #8b8f94; }
+.build-editor-code {
+  margin: 0; padding: 9px 12px 11px; min-height: 118px;
+  font: 11.5px/1.6 ui-monospace, SFMono-Regular, Consolas, monospace; white-space: pre; overflow: hidden;
+}
+.build-editor-code .ln { display: block; unicode-bidi: plaintext; text-align: left; overflow: hidden; text-overflow: ellipsis; }
+.build-editor-code .tag { color: #9aa4b1; }
+.build-editor-code .str { color: #eceef0; }
+.build-editor-code .css { color: #b7b9bd; font-style: italic; }
+.build-editor-code .caret {
+  display: inline-block; width: 6px; height: 12px; margin-left: 1px; vertical-align: -2px;
+  background: #eceef0; animation: caret-blink 1s steps(1) infinite;
+}
+@keyframes caret-blink { 50% { opacity: 0; } }
+@media (max-width: 700px) { .build-editor { display: none; } .build-grid { background-size: 24px 24px; } }
+@media (prefers-reduced-motion: reduce) { .build-grid, .build-select, .build-editor { display: none; } }

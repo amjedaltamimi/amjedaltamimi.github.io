@@ -115,6 +115,32 @@ function visible(el) {
   const r=el.getBoundingClientRect();
   return r.bottom>0 && r.top<innerHeight;
 }
+// Live code editor and design-tool selection: they show what each block is made of while it is built.
+let editorCode=null, selectBox=null, selectLabel='', lines=[], lastCode='';
+const escapeCode=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function describe(el) {
+  const tag=(el.tagName||'div').toLowerCase();
+  const cls=typeof el.className==='string'?el.className.split(/\s+/).find(c=>c&&!c.startsWith('build-')&&!c.startsWith('sr')):'';
+  return {tag,cls:cls||''};
+}
+function pushLine(kind,text,now) { lines.push({kind,text,start:now}); if (lines.length>6) lines.shift(); }
+function renderEditor(now) {
+  if (!editorCode) return;
+  const html=lines.map((l,i)=>{
+    const last=i===lines.length-1, n=last?Math.min(l.text.length,Math.floor((now-l.start)/11)):l.text.length;
+    return `<span class="ln ${l.kind}">${escapeCode(l.text.slice(0,n))}${last?'<i class="caret"></i>':''}</span>`;
+  }).join('');
+  if (html!==lastCode) { editorCode.innerHTML=html; lastCode=html; }
+}
+function renderSelect(task) {
+  if (!selectBox) return;
+  selectBox.classList.toggle('is-on',!!task);
+  if (!task) return;
+  const r=task.el.getBoundingClientRect(), {tag,cls}=describe(task.el);
+  Object.assign(selectBox.style,{left:`${r.left}px`,top:`${r.top}px`,width:`${r.width}px`,height:`${r.height}px`});
+  const label=`${tag}${cls?'.'+cls:''}  ${Math.round(r.width)} × ${Math.round(r.height)}`;
+  if (label!==selectLabel) { selectBox.querySelector('b').textContent=label; selectLabel=label; }
+}
 function click(cursor) {
   cursor.querySelector('.build-click')?.animate?.([{opacity:.8,transform:'scale(.3)'},{opacity:0,transform:'scale(2)'}],{duration:230});
   // A real click briefly presses the pointer down.
@@ -137,6 +163,10 @@ function begin(el,phase,now) {
   const box=el.getBoundingClientRect?.()||{width:0,height:0}, size=phase===0?box.width+box.height:box.width;
   const dur=durations[phase]*clamp(Math.sqrt((size||0)/700),1,1.9);
   slots[phase]={el,start:now,dur,from:positions.get(cursors[phase])||null,clicked:false};
+  const {tag,cls}=describe(el);
+  if (phase===0) pushLine('tag',`<${tag}${cls?` class="${cls}"`:''}>`,now);
+  if (phase===1) { const words=(el.textContent||'').replace(/\s+/g,' ').trim(); if (words) pushLine('str',`  ${words.slice(0,34)}${words.length>34?'…':''}`,now); }
+  if (phase===2) pushLine('css',`.${cls||tag} { ${/^(h\d|p|span|li|ul|a)$/.test(tag)?'color: var(--text);':'background: var(--surface);'} }`,now);
   if (phase===1) { el.classList.remove('build-pending'); el.classList.add('build-draft'); el.style.setProperty('--write-progress','0%'); }
   if (phase===2) {
     el.classList.remove('build-draft'); el.style.removeProperty('--write-progress'); el.classList.add('build-paint'); el.style.setProperty('--draft-gray','1');
@@ -152,7 +182,11 @@ function advance(now) {
     if (!isActive(task.el)) { slots[phase]=null; continue; }
     if (!visible(task.el)) { reveal(task.el); save(); slots[phase]=null; continue; }
     if (now-task.start<(task.dur||durations[phase])) continue;
-    if (phase===2) { reveal(task.el); save(); slots[phase]=null; }
+    if (phase===2) {
+      // The finished block settles into place, like a component dropped into the layout.
+      task.el.animate?.([{transform:'translateY(5px) scale(.992)'},{transform:'none'}],{duration:360,easing:'cubic-bezier(.2,.8,.2,1)'});
+      reveal(task.el); save(); slots[phase]=null;
+    }
     else if (!slots[phase+1]) { slots[phase]=null; begin(task.el,phase+1,now); }
   }
   if (!slots[0]) {
@@ -195,6 +229,7 @@ function drawFrame(now) {
     position(cursor,at.x,at.y);
   });
   trace.setAttribute('d',paths.join(' '));
+  renderSelect(slots[0]); renderEditor(now);
   if (now-lastKey>85) {
     const keys=keyboard.querySelectorAll('.build-key'); keys.forEach(k=>k.classList.remove('key-down'));
     if (slots.some(Boolean)) { const i=Math.floor(now/85)%keys.length; keys[i]?.classList.add('key-down'); keys[(i+9)%keys.length]?.classList.add('key-down'); }
@@ -252,6 +287,7 @@ export function initializeAnimations({reset=false}={}) {
   targets=allTargets.filter(isActive);
   stage=createBuildStage(document.documentElement.lang);cursors=[...stage.querySelectorAll('[data-cursor]')];keyboard=stage.querySelector('.build-keyboard');door=stage.querySelector('.build-door');trace=stage.querySelector('.build-trace path');
   stage.querySelector('.build-skip').addEventListener('click',skip);
+  editorCode=stage.querySelector('.build-editor-code')||null; selectBox=stage.querySelector('.build-select')||null; lines=[]; lastCode=''; selectLabel='';
   // The whole page is queued in document order; no scrolling is needed to build it.
   queue=targets.filter(el=>!built.has(el.dataset.buildKey));
   queue.forEach(el=>el.classList.add('build-pending'));
