@@ -652,3 +652,12 @@ h2.sr { translate: 0 14px; }
   .build-stage .build-editor-code { padding: 8px 4px; }
   .build-stage .build-skip { bottom: calc(var(--panel-h) + env(safe-area-inset-bottom) - 35px); right: 1rem; }
 }
+
+/* Fourth worker: types the DOM tree in the bottom panel and travels with it. The keyboard is retired. */
+.build-keyboard { display: none; }
+.builder-3 { --builder-color: #e5e7eb; --builder-tag: #4b5563; }
+.build-stage .build-coder { position: absolute; top: 0; left: 0; z-index: 3; transition: transform .08s linear; }
+.build-stage .build-coder svg { width: 19px; height: 22px; }
+.build-stage .build-coder span { margin-top: 14px; }
+.build-editor-code .end { display: inline-block; width: 1px; height: 12px; }
+.build-stage .build-coder span { margin-top: 3px; margin-left: 2px; }
