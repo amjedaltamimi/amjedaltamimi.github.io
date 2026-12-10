@@ -123,7 +123,6 @@ export const profile = {
   ui: {
     // Decorative builder names and the accessible animation skip control.
     builders: [{ en: 'Draw', ar: 'رسم' }, { en: 'Write', ar: 'كتابة' }, { en: 'Paint', ar: 'تلوين' }],
-    coder: { en: 'Code', ar: 'كود' },
     skipBuild: { en: 'Skip animation', ar: 'تخطّي الحركة' },
     skip: { en: 'Skip to content', ar: 'انتقل إلى المحتوى' },
     navigation: { en: 'Main navigation', ar: 'القائمة الرئيسية' },

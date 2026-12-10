@@ -121,7 +121,7 @@ function visible(el) {
   return r.bottom>0 && r.top<innerHeight;
 }
 // Live code editor and design-tool selection: they show what each block is made of while it is built.
-let editorCode=null, coder=null, selectBox=null, selectLabel='', lines=[], lastCode='', openChain=[];
+let editorCode=null, selectBox=null, selectLabel='', lines=[], lastCode='', openChain=[];
 const escapeCode=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function describe(el) {
   const tag=(el.tagName||'div').toLowerCase();
@@ -159,20 +159,36 @@ function treeNode(el,now) {
   chain.forEach((node,depth)=>{ if (!openChain.includes(node)) { openChain.push(node); addLine(depth,openTag(node),'open',now); } });
   return addLine(chain.length,openTag(el),'node',now);
 }
+// Minimal HTML syntax colouring for the typed (possibly partial) line, like a code editor.
+function highlight(src) {
+  const tok=(c,v)=>v?`<b class="k-${c}">${escapeCode(v)}</b>`:'';
+  let out='', i=0, inTag=false;
+  while (i<src.length) {
+    const rest=src.slice(i);
+    if (!inTag&&src[i]==='<') { const open=rest.match(/^<\/?/)[0], name=rest.slice(open.length).match(/^[\w-]*/)[0]; out+=tok('p',open)+tok('t',name); i+=open.length+name.length; inTag=true; continue; }
+    if (inTag) {
+      if (src[i]==='>') { out+=tok('p','>'); i++; inTag=false; continue; }
+      if (src[i]==='"') { const v=rest.match(/^"[^"]*"?/)[0]; out+=tok('s',v); i+=v.length; continue; }
+      if (src[i]==='=') { out+=tok('p','='); i++; continue; }
+      const a=rest.match(/^[^\s="<>]+/); if (a) { out+=tok('a',a[0]); i+=a[0].length; continue; }
+      out+=escapeCode(src[i]); i++; continue;
+    }
+    const text=rest.match(/^[^<]+/)[0]; out+=tok('x',text); i+=text.length;
+  }
+  return out;
+}
 function visibleLines() { return matchMedia?.('(max-width: 700px)').matches?5:7; }
 function renderEditor(now) {
   if (!editorCode) return;
   const shown=lines.slice(-visibleLines());
+  // Only the most recently started line types; the others show in full, so there is one caret.
+  const active=shown.reduce((a,l)=>l.start>(a?.start??-Infinity)?l:a,null);
   const html=shown.map((l,i)=>{
-    const n=Math.min(l.text.length,Math.floor((now-l.start)/TYPE_MS)), typing=n<l.text.length;
-    return `<span class="ln ${l.kind}${l.done?' done':''}">${'  '.repeat(l.depth)}${escapeCode(l.text.slice(0,n))}${typing?'<i class="caret"></i>':i===shown.length-1?'<i class="end"></i>':''}</span>`;
+    const n=l===active?Math.min(l.text.length,Math.floor((now-l.start)/TYPE_MS)):l.text.length, typing=n<l.text.length;
+    return `<span class="ln ${l.kind}${l.done?' done':''}">${'  '.repeat(l.depth)}${/^(open|close|node)$/.test(l.kind)?highlight(l.text.slice(0,n)):escapeCode(l.text.slice(0,n))}${l===active?'<i class="caret"></i>':''}</span>`;
   }).join('');
   if (html!==lastCode) { editorCode.innerHTML=html; lastCode=html; }
-  // The Code worker sits at the end of the line being typed, inside the panel.
-  if (coder) {
-    const panel=coder.parentElement.getBoundingClientRect(), mark=editorCode.querySelector('.caret')||editorCode.querySelector('.end');
-    if (mark) { const r=mark.getBoundingClientRect(); coder.style.transform=`translate3d(${Math.round(r.right-panel.left)}px,${Math.round(r.top-panel.top+4)}px,0)`; }
-  }
+  // In the editor only the text caret moves with the typing.
 }
 function renderSelect(task) {
   if (!selectBox) return;
@@ -331,7 +347,7 @@ export function initializeAnimations({reset=false}={}) {
   targets=allTargets.filter(isActive);
   stage=createBuildStage(document.documentElement.lang);cursors=[...stage.querySelectorAll('[data-cursor]')];keyboard=stage.querySelector('.build-keyboard');door=stage.querySelector('.build-door');trace=stage.querySelector('.build-trace path');
   stage.querySelector('.build-skip').addEventListener('click',skip);
-  editorCode=stage.querySelector('.build-editor-code')||null; coder=stage.querySelector('.build-coder')||null; selectBox=stage.querySelector('.build-select')||null; lines=[{depth:0,text:'$ npm run build',kind:'cmd',start:-1e9}]; openChain=[]; lastCode=''; selectLabel='';
+  editorCode=stage.querySelector('.build-editor-code')||null; selectBox=stage.querySelector('.build-select')||null; lines=[{depth:0,text:'$ npm run build',kind:'cmd',start:-1e9}]; openChain=[]; lastCode=''; selectLabel='';
   // The whole page is queued in document order; no scrolling is needed to build it.
   queue=targets.filter(el=>!built.has(el.dataset.buildKey));
   queue.forEach(el=>el.classList.add('build-pending'));

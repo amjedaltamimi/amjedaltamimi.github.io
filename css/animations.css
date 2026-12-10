@@ -661,3 +661,29 @@ h2.sr { translate: 0 14px; }
 .build-stage .build-coder span { margin-top: 14px; }
 .build-editor-code .end { display: inline-block; width: 1px; height: 12px; }
 .build-stage .build-coder span { margin-top: 3px; margin-left: 2px; }
+
+/* Panel follows the content width (centred, attached to the bottom) and the Skip button is hidden. */
+.build-stage .build-editor {
+  left: 50%; right: auto; translate: -50% 0;
+  width: min(var(--max-width), calc(100% - 2rem));
+  border: 1px solid #ffffff1f; border-bottom: 0;
+  background: color-mix(in srgb, #111214 88%, transparent);
+}
+@media (min-width: 768px) { .build-stage .build-editor { width: min(var(--max-width), calc(100% - 4rem)); } }
+.build-stage .build-editor-bar, .build-stage .build-editor-code { max-width: none; width: auto; margin-inline: 14px; }
+.build-stage .build-skip { display: none; }
+/* Monospace fonts have no Arabic glyphs; fall back to the Arabic UI font so letters join. */
+.build-editor-code { font-family: ui-monospace, SFMono-Regular, Consolas, 'IBM Plex Sans Arabic', monospace; }
+
+/* Editor syntax colours (dark editor theme): tags, attributes, values, text and punctuation. */
+.build-editor-code b { font-weight: inherit; }
+.build-editor-code .k-p { color: #808080; }
+.build-editor-code .k-t { color: #569cd6; }
+.build-editor-code .k-a { color: #9cdcfe; }
+.build-editor-code .k-s { color: #ce9178; }
+.build-editor-code .k-x { color: #d4d4d4; }
+.build-stage .build-editor-code .open, .build-stage .build-editor-code .close { color: inherit; opacity: .55; }
+.build-stage .build-editor-code .node { color: inherit; opacity: .8; }
+.build-stage .build-editor-code .node.done { opacity: 1; }
+.build-stage .build-editor-code .cmd { color: #c586c0; }
+.build-stage .build-editor-code .ok { color: #dcdcaa; }
