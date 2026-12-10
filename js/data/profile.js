@@ -69,7 +69,7 @@ export const profile = {
       name: { en: 'Real-Time Cheating Detection System', ar: 'نظام لكشف الغش لحظياً بالرؤية الحاسوبية' },
       context: { en: 'Graduation project', ar: 'مشروع التخرج' },
       description: { en: 'A Python computer-vision application that monitors faces, hands and gaze in real time with OpenCV, YOLOv8 and MediaPipe, featuring a PyQt5 desktop interface, SQLite storage and PDF reports generated with ReportLab.', ar: 'تطبيق مكتبي بلغة Python يرصد حركة الوجه واليدين واتجاه النظر لحظياً باستخدام تقنيات الرؤية الحاسوبية، ويحفظ النتائج في قاعدة بيانات، ويُصدر تقارير بصيغة PDF.' },
-      stack: ['Python', 'OpenCV', 'YOLOv8', 'MediaPipe', 'PyQt5', 'SQLite', 'ReportLab'], repositoryUrl: 'https://github.com/amjedaltamimi/cheating-detection-system', url: ''
+      stack: ['Python', 'OpenCV', 'YOLOv8', 'MediaPipe', 'PyQt5', 'SQLite', 'ReportLab'], repositoryUrl: '', url: ''
     },
     {
       name: { en: 'Masrofi — Personal Finance Manager', ar: 'مصروفي — إدارة المصروف الشخصي' },
