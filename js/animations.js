@@ -69,6 +69,12 @@ function portalCenter() {
   const r=door.getBoundingClientRect();
   return {x:r.left+r.width/2,y:r.top+r.height/2};
 }
+// Each worker comes in from its own screen edge: Draw from the left, Write from the top,
+// Paint from the right; the keyboard rises from the bottom. They leave the same way.
+function edgePoint(i) {
+  const w=innerWidth, h=innerHeight;
+  return [{x:-60,y:h*.32},{x:w*.5,y:-60},{x:w+60,y:h*.62},{x:w*.5,y:h+60}][i];
+}
 const ease=p=>1-(1-p)**3;
 // Quadratic arc from the terminal to the dock; the three arcs fan out differently.
 function launchArc(from,to,p,i) {
@@ -80,25 +86,24 @@ function launchArc(from,to,p,i) {
 // Power on a tiny terminal, type the build command, launch the workers and keyboard, then power it off.
 function intro(now) {
   if(introStart===null) introStart=now;
-  const elapsed=now-introStart, center=portalCenter();
+  const elapsed=now-introStart;
   const travel=timings.open+timings.emerge+120;
   cursors.forEach((cursor,i)=>{
     const to=destination(i), p=clamp((elapsed-timings.open-i*55)/timings.emerge,0,1);
-    // Each worker is launched out of the terminal on its own arc, spinning as it flies.
-    const at=launchArc(center,to,p,i);
+    // Each worker glides in from its edge on a gentle arc.
+    const at=launchArc(edgePoint(i),to,p,i);
     cursor.classList.add('is-idle');cursor.classList.toggle('is-compact',to.compact);
     cursor.classList.toggle('is-flying',p>0&&p<1);
     position(cursor,at.x,at.y);
     // Rotation and scale go after the translate so they turn the cursor, not its path.
-    if(p<1)cursor.style.transform+=` rotate(${Math.round((1-ease(p))*(i===1?-360:360))}deg) scale(${(.15+.85*p).toFixed(3)})`;
+    if(p<1)cursor.style.transform+=` rotate(${Math.round((1-ease(p))*[-25,20,25][i])}deg)`;
     cursor.style.opacity=String(p===0?0:1);
     if(p===1&&!cursor.dataset.landed){cursor.dataset.landed='1';click(cursor);}
   });
   const p=clamp((elapsed-timings.open-100)/timings.emerge,0,1);
-  // The keyboard leaves the portal and travels to the bottom of the same side dock.
-  placeKeyboard(currentDock(),p,center);
+  // The keyboard rises from the bottom edge to the bottom of the side dock.
+  placeKeyboard(currentDock(),p,edgePoint(3));
   keyboard.style.opacity=String(p===0?0:1);
-  keyboard.style.scale=String(.1+.9*p);
   if(elapsed>=travel)stage.classList.add('build-intro-closed');
   if(elapsed<travel+timings.settle)return false;
   stage.classList.remove('build-opening','build-intro-closed');
@@ -282,26 +287,27 @@ async function finale() {
   if (!stage||ending||finished) return;
   ending=true; cancelAnimationFrame(frame); markAll(); trace.setAttribute('d','');
   keyboard.querySelectorAll('.key-down').forEach(k=>k.classList.remove('key-down'));
+  // Close the open tags and report success in the editor before it slides away.
+  if (editorCode) { while (openChain.length) { const n=openChain.pop(); lines.push({depth:openChain.length,text:`</${describe(n).tag}>`,kind:'close',start:-1e9}); }
+    lines.push({depth:0,text:'✓ build complete',kind:'ok',start:-1e9}); renderEditor(performance.now?.()??1e12); }
   const token=generation; stage.classList.add('build-ending');
   await sleep(timings.open); if(token!==generation)return;
-  const r=door.getBoundingClientRect();
-  // Each worker waves, clicks once, then spirals back into the terminal on an arc.
-  const cx=r.left+r.width/2, cy=r.top+r.height/2;
+  // Each worker waves, clicks once, then glides out through the edge it came in from.
   cursors.forEach((c,i)=>{
-    const from=c.getBoundingClientRect(), at=`translate3d(${from.left}px,${from.top}px,0)`;
-    const mid={x:(from.left+cx)/2+[60,-30,80][i],y:Math.min(from.top,cy)-[120,60,160][i]};
+    const from=c.getBoundingClientRect(), at=`translate3d(${from.left}px,${from.top}px,0)`, out=edgePoint(i);
+    const mid={x:(from.left+out.x)/2,y:Math.min(from.top,out.y)-[60,20,60][i]};
     c.animate([
       {transform:`${at} rotate(0deg)`},
       {transform:`${at} rotate(-22deg)`,offset:.1},
       {transform:`${at} rotate(18deg)`,offset:.2},
-      {transform:`${at} rotate(0deg) scale(1.15)`,offset:.28},
-      {transform:`translate3d(${mid.x}px,${mid.y}px,0) rotate(-200deg) scale(.85)`,offset:.65},
-      {transform:`translate3d(${cx}px,${cy}px,0) rotate(-400deg) scale(.05)`,opacity:0}
+      {transform:`${at} rotate(0deg) scale(1.1)`,offset:.28},
+      {transform:`translate3d(${mid.x}px,${mid.y}px,0) rotate(${[-20,0,20][i]}deg)`,offset:.65},
+      {transform:`translate3d(${out.x}px,${out.y}px,0) rotate(${[-30,0,30][i]}deg)`}
     ],{duration:timings.exit,delay:i*70,easing:'ease-in-out',fill:'forwards'});
     setTimeout(()=>click(c),i*70+170);
   });
   const k=keyboard.getBoundingClientRect();
-  keyboard.animate([{transform:'translate(0,0) rotate(0) scale(1)'},{transform:`translate(${(cx-k.left-k.width/2)*.5}px,${(cy-k.top-k.height/2)*.5-50}px) rotate(-8deg) scale(.7)`,offset:.6},{transform:`translate(${cx-k.left-k.width/2}px,${cy-k.top-k.height/2}px) rotate(12deg) scale(.05)`,opacity:0}],{duration:timings.exit-80,delay:260,easing:'ease-in',fill:'forwards'});
+  keyboard.animate([{transform:'translate(0,0)'},{transform:`translate(0,${innerHeight-k.top+40}px)`}],{duration:timings.exit-80,delay:260,easing:'ease-in',fill:'forwards'});
   await sleep(timings.exit+170);if(token!==generation)return;
   stage.classList.add('build-closed');await sleep(timings.close+100);if(token!==generation)return;
   finished=true;ending=false;save();clearStage();
@@ -319,7 +325,7 @@ export function initializeAnimations({reset=false}={}) {
   targets=allTargets.filter(isActive);
   stage=createBuildStage(document.documentElement.lang);cursors=[...stage.querySelectorAll('[data-cursor]')];keyboard=stage.querySelector('.build-keyboard');door=stage.querySelector('.build-door');trace=stage.querySelector('.build-trace path');
   stage.querySelector('.build-skip').addEventListener('click',skip);
-  editorCode=stage.querySelector('.build-editor-code')||null; selectBox=stage.querySelector('.build-select')||null; lines=[]; openChain=[]; lastCode=''; selectLabel='';
+  editorCode=stage.querySelector('.build-editor-code')||null; selectBox=stage.querySelector('.build-select')||null; lines=[{depth:0,text:'$ npm run build',kind:'cmd',start:-1e9}]; openChain=[]; lastCode=''; selectLabel='';
   // The whole page is queued in document order; no scrolling is needed to build it.
   queue=targets.filter(el=>!built.has(el.dataset.buildKey));
   queue.forEach(el=>el.classList.add('build-pending'));

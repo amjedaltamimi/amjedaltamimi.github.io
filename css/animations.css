@@ -614,3 +614,41 @@ h2.sr { translate: 0 14px; }
 @media (prefers-reduced-motion: reduce) { .build-grid, .build-select, .build-editor { display: none; } }
 /* Very narrow phones raise the Skip button; keep the editor above it. */
 @media (max-width: 380px) { .build-editor { bottom: calc(max(13px, env(safe-area-inset-bottom)) + 100px); } }
+
+/* ---- Bottom build panel -------------------------------------------------------------
+   The editor is a glass panel attached to the bottom edge. The workers now enter from the
+   screen edges, so the centre terminal is no longer shown. Skip lives in the panel's bar. */
+.build-stage { --panel-h: 186px; }
+.build-door { display: none; }
+.build-stage .build-editor {
+  left: 0; right: 0; bottom: 0; translate: none; width: auto;
+  height: calc(var(--panel-h) + env(safe-area-inset-bottom));
+  border-radius: 16px 16px 0 0; border: 0; border-top: 1px solid #ffffff1f;
+  background: color-mix(in srgb, #111214 62%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15); backdrop-filter: blur(14px) saturate(1.15);
+  box-shadow: 0 -10px 30px #0000004d;
+  transition: transform .55s cubic-bezier(.2,.8,.2,1), opacity .4s ease;
+}
+.build-stage .build-editor-bar, .build-stage .build-editor-code {
+  max-width: var(--max-width); margin-inline: auto; width: calc(100% - 2rem); box-sizing: border-box;
+}
+.build-stage .build-editor-bar { height: 44px; padding: 0 4px; border-bottom-color: #ffffff14; }
+.build-stage .build-editor-code { padding: 10px 4px; min-height: 0; }
+.build-stage .build-editor-code .cmd { color: #8b8f94; }
+.build-stage .build-editor-code .ok { color: #f1f2f3; font-weight: 600; }
+.build-opening .build-editor { opacity: 1; transform: translateY(100%); }
+.build-stage.build-ending .build-editor { opacity: 1; transform: translateY(100%); transition: transform .5s cubic-bezier(.5,0,.75,0) .55s; }
+.build-stage .build-skip {
+  bottom: calc(var(--panel-h) + env(safe-area-inset-bottom) - 38px);
+  right: max(1rem, calc((100vw - var(--max-width)) / 2));
+  min-height: 30px; padding: 4px 11px; font-size: 12px;
+  background: #ffffff14; border-color: #ffffff26; color: #c9cbcf;
+}
+.build-opening .build-skip { opacity: 0; }
+@media (max-width: 700px) {
+  .build-stage { --panel-h: 148px; }
+  .build-stage .build-editor { border-radius: 14px 14px 0 0; }
+  .build-stage .build-editor-bar { height: 40px; }
+  .build-stage .build-editor-code { padding: 8px 4px; }
+  .build-stage .build-skip { bottom: calc(var(--panel-h) + env(safe-area-inset-bottom) - 35px); right: 1rem; }
+}
