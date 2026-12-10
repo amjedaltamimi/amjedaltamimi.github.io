@@ -27,7 +27,7 @@ export const profile = {
   // To add a platform, copy an entry and point iconPath to a local image or HTTPS URL.
   socialLinks: [
     { iconPath: './assets/icons/email.svg', label: { en: 'Email', ar: 'البريد الإلكتروني' }, url: 'mailto:p.amjedtamimi@gmail.com' },
-    { iconPath: './assets/icons/linkedin.svg', label: { en: 'LinkedIn', ar: 'LinkedIn' }, url: 'https://linkedin.com/in/amjedaltamimi' },
+    { iconPath: './assets/icons/linkedin.svg', label: { en: 'LinkedIn', ar: 'LinkedIn' }, url: 'https://www.linkedin.com/in/amjed-altamimi' },
     { iconPath: './assets/icons/whatsapp.svg', label: { en: 'WhatsApp', ar: 'واتساب' }, url: 'https://wa.me/962796317345' },
     { iconPath: './assets/icons/facebook.svg', label: { en: 'Facebook', ar: 'فيسبوك' }, url: '' }
   ],
