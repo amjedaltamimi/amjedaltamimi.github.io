@@ -19,7 +19,7 @@ let queue = [], slots = [null,null,null];
 let introStart = null, opening = true;
 const positions = new WeakMap();
 // Each worker handles one phase; the pipeline overlaps phases for different blocks.
-export const timings = { draw: 700, write: 520, paint: 600, exit: 640, close: 440, open: 520, emerge: 420, settle: 480, rest: 900 };
+export const timings = { draw: 380, write: 300, paint: 340, exit: 640, close: 440, open: 520, emerge: 420, settle: 320, rest: 900 };
 const durations = [timings.draw,timings.write,timings.paint];
 const sleep = ms => new Promise(resolve=>setTimeout(resolve,ms));
 const clamp = (n,min,max)=>Math.max(min,Math.min(max,n));
@@ -148,7 +148,7 @@ function click(cursor) {
 }
 // Human-like motion helpers: eased travel on a slight curve, and slowing into corners.
 const smooth=t=>t*t*(3-2*t);
-const APPROACH=.3;
+const APPROACH=.24;
 function reach(from,to,t,bend) {
   const e=smooth(t), dx=to.x-from.x, dy=to.y-from.y, len=Math.hypot(dx,dy)||1, off=Math.sin(Math.PI*e)*Math.min(bend,len*.25);
   return {x:from.x+dx*e-dy/len*off, y:from.y+dy*e+dx/len*off};
@@ -161,7 +161,7 @@ function cornerEase(r,p) {
 function begin(el,phase,now) {
   // Bigger blocks take longer, so the hand keeps a believable speed.
   const box=el.getBoundingClientRect?.()||{width:0,height:0}, size=phase===0?box.width+box.height:box.width;
-  const dur=durations[phase]*clamp(Math.sqrt((size||0)/700),1,1.9);
+  const dur=durations[phase]*clamp(Math.sqrt((size||0)/900),1,1.35);
   slots[phase]={el,start:now,dur,from:positions.get(cursors[phase])||null,clicked:false};
   const {tag,cls}=describe(el);
   if (phase===0) pushLine('tag',`<${tag}${cls?` class="${cls}"`:''}>`,now);
