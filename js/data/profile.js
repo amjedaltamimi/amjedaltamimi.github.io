@@ -39,7 +39,7 @@ export const profile = {
       period: { en: 'Jan – Oct 2026', ar: 'كانون الثاني – تشرين الأول 2026' },
       type: { en: 'Professional experience', ar: 'خبرة عملية' },
       points: [
-        { en: 'Automated employee final settlements on ERPNext for three companies in Jordan, the UAE and Saudi Arabia: dues, entitlements and leave balances calculated under each country’s labour law, with the settlement report sent to Zoho for e-signature.', ar: 'أتمتة المخالصة النهائية للموظفين على ERPNext لثلاث شركات في الأردن والإمارات والسعودية: احتساب المستحقات ورصيد الإجازات وفق قانون العمل في كل دولة، وإرسال تقرير المخالصة إلى Zoho للتوقيع الإلكتروني.' },
+        { en: 'Automated employee final settlements on ERPNext across iValue’s three branches in Jordan, the UAE and Saudi Arabia: dues, entitlements and leave balances calculated under each country’s labour law, with the settlement report sent to Zoho for e-signature.', ar: 'أتمتة المخالصة النهائية للموظفين على ERPNext في فروع iValue الثلاثة في الأردن والإمارات والسعودية: احتساب المستحقات ورصيد الإجازات وفق قانون العمل في كل دولة، وإرسال تقرير المخالصة إلى Zoho للتوقيع الإلكتروني.' },
         { en: 'Built Python and Frappe customizations for ERPNext, including server-side validation, custom reports and print formats.', ar: 'تطوير تخصيصات لنظام ERPNext باستخدام Python وFrappe، شملت التحقق من البيانات، والتقارير ونماذج الطباعة.' },
         { en: 'Contributed across the frontend, backend and AI features of a Django and Next.js application, and supported debugging and releases.', ar: 'المشاركة في تطوير تطبيق ويب على مستوى الواجهة والخادم وميزات الذكاء الاصطناعي، إلى جانب معالجة الأعطال ودعم تسليم الإصدارات.' }
       ],
@@ -68,8 +68,8 @@ export const profile = {
     },
     {
       name: { en: 'Automated Employee Final Settlement on ERPNext', ar: 'أتمتة المخالصة النهائية للموظفين على ERPNext' },
-      context: { en: 'iValue · Used by 3 companies in Jordan, the UAE and Saudi Arabia', ar: 'iValue · يعمل في 3 شركات في الأردن والإمارات والسعودية' },
-      description: { en: 'Automates the end-of-service settlement for employees: it calculates dues and entitlements and the leave balance, applying each country’s labour law, then generates the settlement report and uploads it to Zoho for the employee to sign electronically. It runs across three group companies in Jordan, the UAE and Saudi Arabia.', ar: 'نظام يؤتمت المخالصة النهائية عند انتهاء خدمة الموظف؛ يحسب المستحقات ورصيد الإجازات تلقائياً وفق قانون العمل في كل دولة، ثم يُصدر تقرير المخالصة ويرفعه إلى Zoho ليوقّعه الموظف إلكترونياً. يعمل في ثلاث شركات تابعة للمجموعة في الأردن والإمارات والسعودية.' },
+      context: { en: 'iValue · Jordan, UAE and Saudi Arabia branches', ar: 'iValue · فروع الأردن والإمارات والسعودية' },
+      description: { en: 'Automates the end-of-service settlement for employees: it calculates dues and entitlements and the leave balance, applying each country’s labour law, then generates the settlement report and uploads it to Zoho for the employee to sign electronically. It runs across the company’s three branches in Jordan, the UAE and Saudi Arabia.', ar: 'نظام يؤتمت المخالصة النهائية عند انتهاء خدمة الموظف؛ يحسب المستحقات ورصيد الإجازات تلقائياً وفق قانون العمل في كل دولة، ثم يُصدر تقرير المخالصة ويرفعه إلى Zoho ليوقّعه الموظف إلكترونياً. يعمل في فروع الشركة الثلاثة في الأردن والإمارات والسعودية.' },
       stack: ['Python', 'Frappe', 'ERPNext', { en: 'Zoho integration', ar: 'التكامل مع Zoho' }, { en: 'Labour law rules (JO · UAE · KSA)', ar: 'قوانين العمل (الأردن · الإمارات · السعودية)' }], repositoryUrl: '', url: ''
     },
     {
