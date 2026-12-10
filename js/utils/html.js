@@ -10,7 +10,7 @@ export function safeURL(value) {
 }
 export const external = 'target="_blank" rel="noopener noreferrer"';
 export const tags = (items, lang, label = '') => `<ul class="tags flex flex-wrap"${label ? ` aria-label="${label}"` : ''}>${items.map(item => `<li>${text(item, lang)}</li>`).join('')}</ul>`;
-export const section = (id, title, body) => `<section class="section" id="${id}" aria-labelledby="${id}-title"><header class="section-heading" data-reveal><h2 id="${id}-title">${title}</h2></header>${body}</section>`;
+export const section = (id, title, body) => `<section class="section" id="${id}" aria-labelledby="${id}-title"><h2 class="section-heading" id="${id}-title" data-reveal>${title}</h2>${body}</section>`;
 
 // Native disclosure: only the inner panel is built when it is opened.
 export function disclosure(label, body) {

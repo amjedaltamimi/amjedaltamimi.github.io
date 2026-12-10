@@ -2,7 +2,7 @@
 .container { max-width: var(--max-width); width: calc(100% - 2rem); margin-inline: auto; }
 .section { padding-block: clamp(2.25rem, 5vw, 4rem); }
 .section-heading { margin-bottom: 1.35rem; }
-.section-heading h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); letter-spacing: -.035em; }
+h2.section-heading { font-size: clamp(1.5rem, 3vw, 2.2rem); letter-spacing: -.035em; }
 .cards-grid { gap: 1.25rem; }
 .cards-grid > * { min-width: 0; }
 @media (max-width: 767px), (max-height: 600px) and (pointer: coarse) {
@@ -29,7 +29,7 @@ html.is-building main.container, html.is-building .footer-inner.container {
 .section + .section { border-block-start: 1px solid var(--line); }
 .section { padding-block: clamp(2rem, 4.5vw, 3.5rem); }
 .section-heading { margin-block-end: 1.25rem; }
-.section-heading h2::after {
+h2.section-heading::after {
   content: "";
   display: block;
   width: 2.25rem;
@@ -39,7 +39,4 @@ html.is-building main.container, html.is-building .footer-inner.container {
   background: var(--accent);
 }
 
-/* Short skill cards read better three per row on wide screens. */
-@media (min-width: 1000px) {
-  #skills .cards-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
+

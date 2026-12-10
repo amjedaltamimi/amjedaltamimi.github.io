@@ -78,14 +78,12 @@ export const profile = {
       stack: ['HTML', 'CSS', 'JavaScript', 'Chart.js', 'Python', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Pydantic', 'JWT'], repositoryUrl: '', url: ''
     }
   ],
-  // Grouped and ordered the way junior AI engineer and Python backend job ads list requirements.
+  // Four short groups; related tools are named by their umbrella skill to keep the list scannable.
   skills: [
-    { name: { en: 'AI & LLM engineering', ar: 'هندسة الذكاء الاصطناعي والنماذج اللغوية' }, items: [{ en: 'LLM API integration', ar: 'ربط النماذج اللغوية عبر API' }, { en: 'Prompt engineering', ar: 'هندسة الموجّهات' }, 'RAG', { en: 'Embeddings & vector search', ar: 'التضمينات والبحث المتجهي' }, { en: 'AI agents', ar: 'الوكلاء الأذكياء' }, 'MCP', { en: 'Fine-tuning (QLoRA)', ar: 'الضبط الدقيق (QLoRA)' }, 'Langflow', 'Langfuse'] },
-    { name: { en: 'Backend & APIs', ar: 'تطوير Backend وواجهات API' }, items: ['Python', 'FastAPI', 'REST APIs', 'Django', 'Frappe / ERPNext', 'Odoo'] },
-    { name: { en: 'Databases & storage', ar: 'قواعد البيانات والتخزين' }, items: ['SQL', 'PostgreSQL', 'SQLite', { en: 'Milvus (vector DB)', ar: 'Milvus (قاعدة متجهية)' }, { en: 'MinIO (object storage)', ar: 'MinIO (تخزين الملفات)' }] },
-    { name: { en: 'Machine learning & computer vision', ar: 'تعلّم الآلة والرؤية الحاسوبية' }, items: ['scikit-learn', 'Pandas', 'Matplotlib', 'OpenCV', 'YOLOv8', 'MediaPipe'] },
-    { name: { en: 'Frontend', ar: 'تطوير الواجهات' }, items: ['JavaScript', 'HTML5', 'CSS3', { en: 'React (basics)', ar: 'أساسيات React' }, 'Next.js', { en: 'Responsive design', ar: 'التصميم المتجاوب' }] },
-    { name: { en: 'Tools & workflow', ar: 'الأدوات وبيئة العمل' }, items: ['Git', 'GitHub', 'Linux', 'VS Code', { en: 'AI coding assistants', ar: 'أدوات البرمجة بالذكاء الاصطناعي' }] }
+    { name: { en: 'AI & machine learning', ar: 'الذكاء الاصطناعي وتعلّم الآلة' }, items: [{ en: 'LLMs & RAG', ar: 'النماذج اللغوية وRAG' }, { en: 'AI agents & MCP', ar: 'الوكلاء الأذكياء وMCP' }, { en: 'Prompt engineering', ar: 'هندسة الموجّهات' }, { en: 'Fine-tuning (QLoRA)', ar: 'الضبط الدقيق (QLoRA)' }, { en: 'Computer vision', ar: 'الرؤية الحاسوبية' }, { en: 'Machine learning', ar: 'تعلّم الآلة' }] },
+    { name: { en: 'Backend & databases', ar: 'Backend وقواعد البيانات' }, items: ['Python', 'FastAPI', 'Django', 'REST APIs', { en: 'SQL & PostgreSQL', ar: 'SQL وPostgreSQL' }, { en: 'Vector databases', ar: 'قواعد البيانات المتجهية' }, 'Git & GitHub'] },
+    { name: { en: 'Web & business systems', ar: 'الويب وأنظمة الأعمال' }, items: ['JavaScript', 'React & Next.js', 'HTML & CSS', 'ERPNext & Odoo'] },
+    { name: { en: 'IT & technical support', ar: 'الدعم الفني وتقنية المعلومات' }, items: [{ en: 'Microsoft 365 administration', ar: 'إدارة Microsoft 365' }, { en: 'User accounts & onboarding', ar: 'إنشاء حسابات الموظفين وإدارتها' }, { en: 'Roles & permissions', ar: 'الصلاحيات والأدوار' }, { en: 'Troubleshooting & user support', ar: 'حل المشكلات ودعم المستخدمين' }, 'Linux'] }
   ],
   training: [
     {
