@@ -5,6 +5,8 @@ import { renderPage } from '../js/render.js';
 import { projects, allProjects } from '../js/components/projects.js';
 import { safeURL, escapeHTML } from '../js/utils/html.js';
 
+// Icon paths contain arbitrary numbers, so text checks ignore inline SVG.
+const visible = html => html.replace(/<svg[\s\S]*?<\/svg>/g, '');
 const countCards = html => (html.match(/class="card project-card"/g) || []).length;
 const example = profile.projects[0];
 for (const language of ['en', 'ar']) {
@@ -12,7 +14,7 @@ for (const language of ['en', 'ar']) {
   const archive = renderPage(language, 'light', 'projects');
   assert.ok(page.includes(profile.name));
   assert.ok(!page.includes('id="education"'));
-  assert.ok(!page.includes('3.44'));
+  assert.ok(!visible(page).includes('3.44'));
   assert.ok(!page.includes('أمجد التميمي'));
   assert.ok(page.includes('dir="ltr" lang="en"'));
   assert.ok(archive.includes(profile.name));
@@ -71,7 +73,7 @@ for (const filename of ['index.html', 'projects.html']) {
   assert.ok(html.includes('<meta name="description"'));
   assert.ok(!html.includes('{{APP}}'));
   assert.ok(!html.includes('id="education"'));
-  assert.ok(!html.includes('3.44'));
+  assert.ok(!visible(html).includes('3.44'));
   assert.ok(html.includes(`data-page="${filename === 'index.html' ? 'home' : 'projects'}"`));
 }
 console.log('Passed: bilingual pages, project limits, optional links, local assets, metadata, and layout contracts.');

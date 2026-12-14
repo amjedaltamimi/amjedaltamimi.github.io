@@ -149,3 +149,7 @@ html[lang="ar"] .eyebrow { text-transform: none; letter-spacing: 0; font-size: .
   .stats-strip li + li { border-inline-start: 1px solid var(--line); }
   .stats-strip li:nth-child(n+3) { border-block-start: 0; }
 }
+
+/* ---- Brand icons inside technology tags ---------------------------------------------- */
+.tags li:has(.tag-icon) { display: inline-flex; align-items: center; gap: .38em; }
+.tag-icon { width: 1.05em; height: 1.05em; flex: none; fill: currentColor; opacity: .85; }
