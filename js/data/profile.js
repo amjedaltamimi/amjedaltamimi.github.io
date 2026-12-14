@@ -59,7 +59,7 @@ export const profile = {
       period: { en: 'Oct 2025', ar: 'تشرين الأول 2025' },
       type: { en: 'Teaching', ar: 'تدريس' },
       points: [
-        { en: 'Designed and taught a three-week Python workshop for beginners: three Saturday sessions of three hours each (11, 18 and 25 October 2025).', ar: 'إعداد وتقديم ورشة Python للمبتدئين على مدى ثلاثة أسابيع: ثلاث جلسات أيام السبت، مدة كل منها ثلاث ساعات (11 و18 و25 تشرين الأول 2025).' },
+        { en: 'Designed and taught a three-week Python workshop for 30 beginner students: three Saturday sessions of three hours each (11, 18 and 25 October 2025).', ar: 'إعداد وتقديم ورشة Python لـ 30 طالبًا من المبتدئين على مدى ثلاثة أسابيع: ثلاث جلسات أيام السبت، مدة كل منها ثلاث ساعات (11 و18 و25 تشرين الأول 2025).' },
         { en: 'Covered Python fundamentals and an introduction to object-oriented programming (OOP), as a foundation for data science and AI.', ar: 'تغطية أساسيات Python ومقدمة في البرمجة كائنية التوجه (OOP)، كأساس للانطلاق نحو علم البيانات والذكاء الاصطناعي.' }
       ],
       stack: ['Python', 'OOP', { en: 'Teaching', ar: 'التدريس' }]
