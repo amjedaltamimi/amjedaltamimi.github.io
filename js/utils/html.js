@@ -12,8 +12,8 @@ export function safeURL(value) {
 export const external = 'target="_blank" rel="noopener noreferrer"';
 // A tag shows the tool's brand icon when Simple Icons has one; the icon is decorative.
 const tagIcon = item => {
-  const path = iconPaths[tagIcons[typeof item === 'string' ? item : item?.en]];
-  return path ? `<svg class="tag-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${path}"/></svg>` : '';
+  const slugs = tagIcons[typeof item === 'string' ? item : item?.en] ?? [];
+  return slugs.map(slug => `<svg class="tag-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${iconPaths[slug]}"/></svg>`).join('');
 };
 export const tags = (items, lang, label = '') => `<ul class="tags flex flex-wrap"${label ? ` aria-label="${label}"` : ''}>${items.map(item => `<li>${tagIcon(item)}${text(item, lang)}</li>`).join('')}</ul>`;
 export const section = (id, title, body) => `<section class="section" id="${id}" aria-labelledby="${id}-title"><h2 class="section-heading" id="${id}-title" data-reveal>${title}</h2>${body}</section>`;

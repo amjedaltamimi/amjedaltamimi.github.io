@@ -48,14 +48,20 @@ function currentDock() {
   return dockLayout(innerWidth,innerHeight,bounds);
 }
 function destination(i) { return currentDock().cursors[i]; }
-function park(cursor,i) {
+// Hand physics for free travel: the pointer is a small mass on a damped spring, so it speeds up,
+// carries momentum, slows into the target with a slight settle, and never teleports.
+const velocities=new WeakMap();
+const SPRING={w:14,z:.86}, MAX_SPEED=1800;
+function park(cursor,i,dt=1/60) {
   const to=destination(i), from=positions.get(cursor)||to;
   cursor.classList.toggle('is-compact',to.compact);
-  // Glide back at a human speed instead of snapping a big fraction of the distance at once.
-  const dx=to.x-from.x, dy=to.y-from.y, dist=Math.hypot(dx,dy);
-  const step=Math.min(26,Math.max(dist*.18,1.5));
-  if (dist<=step) return position(cursor,to.x,to.y);
-  position(cursor,from.x+dx/dist*step,from.y+dy/dist*step);
+  const v=velocities.get(cursor)||{x:0,y:0}, {w,z}=SPRING;
+  v.x+=(w*w*(to.x-from.x)-2*z*w*v.x)*dt; v.y+=(w*w*(to.y-from.y)-2*z*w*v.y)*dt;
+  const speed=Math.hypot(v.x,v.y); if (speed>MAX_SPEED) { v.x*=MAX_SPEED/speed; v.y*=MAX_SPEED/speed; }
+  let x=from.x+v.x*dt, y=from.y+v.y*dt;
+  // At rest it sits exactly on the dock point.
+  if (Math.hypot(to.x-x,to.y-y)<.4&&Math.hypot(v.x,v.y)<8) { x=to.x; y=to.y; v.x=v.y=0; }
+  velocities.set(cursor,v); position(cursor,x,y);
 }
 function placeKeyboard(dock=currentDock(), progress=1, origin=null) {
   keyboard.classList.toggle('is-compact',dock.compact);
@@ -75,7 +81,7 @@ function edgePoint(i) {
   const w=innerWidth, h=innerHeight;
   return [{x:-60,y:h*.32},{x:w*.5,y:-60},{x:w+60,y:h*.62},{x:w*.5,y:h+60}][i];
 }
-const ease=p=>1-(1-p)**3;
+const ease=p=>p*p*p*(10-15*p+6*p*p);
 // Quadratic arc from the terminal to the dock; the three arcs fan out differently.
 function launchArc(from,to,p,i) {
   const t=ease(p), lift=[170,90,-60][i]??90;
@@ -130,11 +136,23 @@ function describe(el) {
 }
 // The editor grows a DOM tree: landmark ancestors open once, each built block becomes a node
 // under them, its text fills in when it is written, and closing tags appear when the build moves on.
-const TYPE_MS=9, LANDMARKS=/^(header|main|section|footer|article|ul|ol|details|nav)$/;
-function openTag(el) {
-  const {tag,cls}=describe(el), id=el.id?` id="${el.id}"`:'';
-  return `<${tag}${id}${!id&&cls?` class="${cls}"`:''}>`;
+const TYPE_MS=6, LANDMARKS=/^(header|main|section|footer|article|ul|ol|details|nav)$/, VOID=/^(img|br|hr|input|meta|link|source)$/;
+const ATTRS=['id','class','href','src','alt','role','type','aria-label','aria-labelledby','lang','dir','download'];
+const clip=(v,n)=>v.length>n?v.slice(0,n-1)+'…':v;
+let lineNo=0, typeEnd=0;
+// The element's real attributes, minus the build's own classes, as they would appear in the file.
+function attrsOf(el) {
+  const out=[];
+  for (const name of ATTRS) {
+    let v=el.getAttribute?.(name); if (v==null) continue;
+    if (name==='class') { v=v.split(/\s+/).filter(c=>c&&!/^(build-|sr|is-|js-)/.test(c)).join(' '); if (!v) continue; }
+    out.push(v===''?name:`${name}="${clip(v,34)}"`); if (out.length===3) break;
+  }
+  return out.length?' '+out.join(' '):'';
 }
+function openTag(el) { return `<${describe(el).tag}${attrsOf(el)}>`; }
+const textOf=(el,n)=>clip((el.textContent||'').replace(/\s+/g,' ').trim(),n);
+function inlineLine(el) { const {tag}=describe(el); return VOID.test(tag)?openTag(el):`${openTag(el)}${textOf(el,40)}</${tag}>`; }
 function chainOf(el) {
   const chain=[];
   for (let node=el.parentElement; node&&node.tagName&&node.tagName!=='BODY'; node=node.parentElement)
@@ -147,7 +165,10 @@ function setText(line,text,now) {
   line.start=now-shown*TYPE_MS; line.text=text;
 }
 function addLine(depth,text,kind,now) {
-  const line={depth,text,kind,start:now}; lines.push(line);
+  // Lines are typed one after another; if typing falls far behind the hands, it catches up.
+  const start=Math.max(now,Math.min(typeEnd,now+250));
+  const line={depth:depth+1,text,kind,start,no:++lineNo}; lines.push(line);
+  typeEnd=start+text.length*TYPE_MS;
   if (lines.length>40) lines.shift();
   return line;
 }
@@ -180,12 +201,12 @@ function highlight(src) {
 function visibleLines() { return matchMedia?.('(max-width: 700px)').matches?5:7; }
 function renderEditor(now) {
   if (!editorCode) return;
-  const shown=lines.slice(-visibleLines());
+  const shown=lines.filter(l=>l.start<=now).slice(-visibleLines());
   // Only the most recently started line types; the others show in full, so there is one caret.
   const active=shown.reduce((a,l)=>l.start>(a?.start??-Infinity)?l:a,null);
   const html=shown.map((l,i)=>{
     const n=l===active?Math.min(l.text.length,Math.floor((now-l.start)/TYPE_MS)):l.text.length, typing=n<l.text.length;
-    return `<span class="ln ${l.kind}${l.done?' done':''}">${'  '.repeat(l.depth)}${/^(open|close|node)$/.test(l.kind)?highlight(l.text.slice(0,n)):escapeCode(l.text.slice(0,n))}${l===active?'<i class="caret"></i>':''}</span>`;
+    return `<span class="ln ${l.kind}${l.done?' done':''}"><em class="gutter">${l.no??''}</em>${'  '.repeat(l.depth)}${highlight(l.text.slice(0,n))}${l===active?'<i class="caret"></i>':''}</span>`;
   }).join('');
   if (html!==lastCode) { editorCode.innerHTML=html; lastCode=html; }
   // In the editor only the text caret moves with the typing.
@@ -204,27 +225,71 @@ function click(cursor) {
   // A real click briefly presses the pointer down.
   cursor.classList.add('is-pressing'); setTimeout(()=>cursor.classList.remove('is-pressing'),120);
 }
-// Human-like motion helpers: eased travel on a slight curve, and slowing into corners.
+// Human-like motion helpers. Reaching follows the minimum-jerk profile measured in human arm
+// movements (bell-shaped speed), on a slight curve; long reaches overshoot a little and then make
+// a small corrective movement, as people do when aiming a mouse.
 const smooth=t=>t*t*(3-2*t);
+const minJerk=t=>t*t*t*(10-15*t+6*t*t);
 const APPROACH=.24;
 function reach(from,to,t,bend) {
-  const e=smooth(t), dx=to.x-from.x, dy=to.y-from.y, len=Math.hypot(dx,dy)||1, off=Math.sin(Math.PI*e)*Math.min(bend,len*.25);
-  return {x:from.x+dx*e-dy/len*off, y:from.y+dy*e+dx/len*off};
+  const dx=to.x-from.x, dy=to.y-from.y, len=Math.hypot(dx,dy)||1, ux=dx/len, uy=dy/len;
+  const over=Math.min(len*.045,9), split=over>1.5?.78:1;
+  if (t<split) {
+    const e=minJerk(t/split), off=Math.sin(Math.PI*e)*Math.min(bend,len*.2);
+    const end={x:to.x+ux*over*(split<1), y:to.y+uy*over*(split<1)};
+    return {x:from.x+(end.x-from.x)*e-uy*off, y:from.y+(end.y-from.y)*e+ux*off};
+  }
+  const e=minJerk((t-split)/(1-split));
+  return {x:to.x+ux*over*(1-e), y:to.y+uy*over*(1-e)};
 }
-function cornerEase(r,p) {
-  const per=2*(r.width+r.height)||1, stops=[0,r.width/per,(r.width+r.height)/per,(2*r.width+r.height)/per,1];
-  for (let k=0;k<4;k++) if (p<=stops[k+1]) { const a=stops[k],b=stops[k+1]; return a+(b-a)*smooth(b>a?(p-a)/(b-a):1); }
-  return 1;
+// The pointer leans a few degrees into fast sideways moves and straightens when it stops.
+const leans=new WeakMap();
+function lean(cursor,prev,dt) {
+  const at=positions.get(cursor); if (!prev||!at) return;
+  const vx=(at.x-prev.x)/dt, target=clamp(vx/320,-7,7);
+  const angle=(leans.get(cursor)||0)*.8+target*.2; leans.set(cursor,Math.abs(angle)<.05?0:angle);
+  if (Math.abs(angle)>=.5) cursor.style.transform+=` rotate(${angle.toFixed(1)}deg)`;
+}
+let lastFrame=null;
+// Where each worker's hand is at work progress p (0..1) on a block's rectangle r.
+// Draw: press on one corner and drag to the opposite one, the box growing behind the pointer.
+function workPoint(i,r,p,radius=0) {
+  const left=r.left||0, top=r.top||0, w=r.width||0, h=r.height||0, rtl=document.documentElement.dir==='rtl';
+  if (i===0) {
+    const s={x:rtl?left+w:left,y:top}, e={x:rtl?left:left+w,y:top+h}, k=minJerk(p);
+    const dx=e.x-s.x, dy=e.y-s.y, len=Math.hypot(dx,dy)||1, bow=Math.sin(Math.PI*k)*Math.min(14,len*.02);
+    const at={x:s.x+dx*k-dy/len*bow, y:s.y+dy*k+dx/len*bow};
+    const box={left:Math.min(s.x,at.x),top:Math.min(s.y,at.y),width:Math.max(1,Math.abs(at.x-s.x)),height:Math.max(1,Math.abs(at.y-s.y))};
+    return {at, path:p>0?traceRectangle(box,1,Math.min(radius,box.width/2,box.height/2)).path:''};
+  }
+  if (i===1) {
+    const e=smooth(p), across=rtl?1-e:e;
+    return {at:{x:left+Math.min(16,w/4)+across*Math.max(0,w-32),y:clamp(top+18+Math.sin(p*Math.PI*6)*1.5,8,innerHeight-30)}};
+  }
+  // Paint: back-and-forth strokes while sweeping across the block.
+  const strokes=3, k=p*strokes, local=k-Math.floor(k), down=Math.floor(k)%2===0?local:1-local;
+  const t=clamp(top+14,8,innerHeight-30), b=clamp(top+h-14,t,innerHeight-30);
+  return {at:{x:left+Math.min(12,w/4)+p*Math.max(0,w-24),y:t+smooth(down)*(b-t)}};
 }
 function begin(el,phase,now) {
-  // Bigger blocks take longer, so the hand keeps a believable speed.
-  const box=el.getBoundingClientRect?.()||{width:0,height:0}, size=phase===0?box.width+box.height:box.width;
-  const dur=durations[phase]*clamp(Math.sqrt((size||0)/900),1,1.35);
-  slots[phase]={el,start:now,dur,from:positions.get(cursors[phase])||null,clicked:false};
+  const box=el.getBoundingClientRect?.()||{width:0,height:0}, from=positions.get(cursors[phase])||null;
+  // Fitts's law: aimed mouse movements take longer with the log of the distance to the target.
+  const start=workPoint(phase,box,0).at, dist=from?Math.hypot(start.x-from.x,start.y-from.y):0;
+  const appr=from&&dist>2?clamp(80+55*Math.log2(dist/30+1),110,380):0;
+  // Bigger blocks take longer to work on, so the hand keeps a believable speed.
+  const scale=phase===0?clamp(Math.sqrt(Math.hypot(box.width||0,box.height||0)/700),1,1.5):clamp(Math.sqrt((box.width||0)/900),1,1.35);
+  const work=durations[phase]*(1-APPROACH)*scale;
+  slots[phase]={el,start:now,appr,work,dur:appr+work,from,clicked:false};
   const {tag,cls}=describe(el);
   if (phase===0) el.__treeLine=treeNode(el,now);
   const line=el.__treeLine;
-  if (line&&phase===1) { const words=(el.textContent||'').replace(/\s+/g,' ').trim(); setText(line,`${openTag(el)}${words.slice(0,28)}${words.length>28?'…':''}</${tag}>`,now); }
+  if (line&&phase===1) {
+    // A leaf gets its text inline; a container types its first real children, then closes.
+    const kids=[...(el.children||[])].filter(k=>!k.matches?.('details,[data-reveal]'));
+    if (!kids.length) setText(line,inlineLine(el),now);
+    else { kids.slice(0,3).forEach(k=>addLine(line.depth,inlineLine(k),'node',now)); if (LANDMARKS.test(tag)&&el.querySelector?.('[data-reveal]')) openChain.push(el);
+      else if (!VOID.test(tag)) addLine(line.depth-1,`</${tag}>`,'close',now); }
+  }
   if (line&&phase===2) line.done=true;
   if (phase===1) { el.classList.remove('build-pending'); el.classList.add('build-draft'); el.style.setProperty('--write-progress','0%'); }
   if (phase===2) {
@@ -259,33 +324,24 @@ function advance(now) {
 }
 function drawFrame(now) {
   placeKeyboard();
+  const dt=clamp((now-(lastFrame??now-16))/1000,.001,.034); lastFrame=now;
   let paths=[];
   slots.forEach((task,i)=>{
-    const cursor=cursors[i]; cursor.classList.toggle('is-idle',!task);
-    if (!task) return park(cursor,i);
-    const el=task.el,r=el.getBoundingClientRect(),raw=clamp((now-task.start)/(task.dur||durations[i]),0,1);
-    // The first part of each job is the hand travelling to the block; the rest is the work itself.
-    const p=clamp((raw-APPROACH)/(1-APPROACH),0,1), radius=parseFloat(getComputedStyle(el).borderTopLeftRadius)||0;
-    let at;
-    if (i===0) {
-      const outline=traceRectangle(r,cornerEase(r,p),radius);
-      if (p>0) paths.push(outline.path);
-      at=outline;
-    } else if (i===1) {
-      paths.push(traceRectangle(r,1,radius).path);
-      el.style.setProperty('--write-progress',`${p*100}%`);
-      const e=smooth(p), across=document.documentElement.dir==='rtl'?1-e:e;
-      at={x:r.left+Math.min(16,r.width/4)+across*Math.max(0,r.width-32),y:clamp(r.top+18+Math.sin(p*Math.PI*6)*1.5,8,innerHeight-30)};
-    } else {
-      // Color is applied progressively while the brush sweeps over the block in back-and-forth strokes.
-      el.style.setProperty('--draft-gray',String(1-p));
-      const strokes=3, k=p*strokes, local=k-Math.floor(k), down=Math.floor(k)%2===0?local:1-local;
-      const top=clamp(r.top+14,8,innerHeight-30), bottom=clamp(r.bottom-14,top,innerHeight-30);
-      at={x:r.left+Math.min(12,r.width/4)+p*Math.max(0,r.width-24),y:top+smooth(down)*(bottom-top)};
-    }
-    if (raw<APPROACH&&task.from) at=reach(task.from,i===0?traceRectangle(r,0,radius):at,raw/APPROACH,40);
+    const cursor=cursors[i], prev={...positions.get(cursor)}; cursor.classList.toggle('is-idle',!task);
+    if (!task) { park(cursor,i,dt); return lean(cursor,prev,dt); }
+    const el=task.el,r=el.getBoundingClientRect(),t=now-task.start;
+    // First the hand travels to the block (Fitts timing), then it does the work itself.
+    const p=clamp((t-task.appr)/task.work,0,1), radius=parseFloat(getComputedStyle(el).borderTopLeftRadius)||0;
+    let {at,path}=workPoint(i,r,p,radius);
+    if (path) paths.push(path);
+    if (i===1) { paths.push(traceRectangle(r,1,radius).path); el.style.setProperty('--write-progress',`${p*100}%`); }
+    // Color is applied progressively while the brush sweeps over the block.
+    if (i===2) el.style.setProperty('--draft-gray',String(1-p));
+    if (t<task.appr&&task.from) at=reach(task.from,workPoint(i,r,0,radius).at,t/task.appr,40);
     else if (!task.clicked) { task.clicked=true; click(cursor); }
-    position(cursor,at.x,at.y);
+    position(cursor,at.x,at.y); lean(cursor,prev,dt);
+    // Work motion is scripted; hand the measured speed to the spring so leaving the job is continuous.
+    velocities.set(cursor,{x:(at.x-(prev.x??at.x))/dt,y:(at.y-(prev.y??at.y))/dt});
   });
   trace.setAttribute('d',paths.join(' '));
   renderSelect(slots[0]); renderEditor(now);
@@ -310,8 +366,8 @@ async function finale() {
   ending=true; cancelAnimationFrame(frame); markAll(); trace.setAttribute('d','');
   keyboard.querySelectorAll('.key-down').forEach(k=>k.classList.remove('key-down'));
   // Close the open tags and report success in the editor before it slides away.
-  if (editorCode) { while (openChain.length) { const n=openChain.pop(); lines.push({depth:openChain.length,text:`</${describe(n).tag}>`,kind:'close',start:-1e9}); }
-    lines.push({depth:0,text:'✓ build complete',kind:'ok',start:-1e9}); renderEditor(performance.now?.()??1e12); }
+  if (editorCode) { typeEnd=0; while (openChain.length) { const n=openChain.pop(); addLine(openChain.length,`</${describe(n).tag}>`,'close',-1e9); }
+    addLine(-1,'</body>','close',-1e9); addLine(-1,'</html>','close',-1e9); renderEditor(performance.now?.()??1e12); }
   const token=generation; stage.classList.add('build-ending');
   await sleep(timings.open); if(token!==generation)return;
   // Each worker waves, clicks once, then glides out through the edge it came in from.
@@ -334,8 +390,13 @@ async function finale() {
   stage.classList.add('build-closed');await sleep(timings.close+100);if(token!==generation)return;
   finished=true;ending=false;save();clearStage();
 }
+// The head script hides blocks before first paint; once the build owns them, lift that cover.
+const liftBoot=()=>document.documentElement.classList?.remove('build-boot');
 export function initializeAnimations({reset=false}={}) {
-  clearStage();ending=false;introStart=null;opening=true;
+  try { return setup(reset); } finally { liftBoot(); }
+}
+function setup(reset) {
+  clearStage(); lastFrame=null;ending=false;introStart=null;opening=true;
   if(reset){resetStorage();built.clear();finished=false;skipped=false;}
   const allTargets=[...document.querySelectorAll('[data-reveal]')];
   const counts=new Map();
@@ -347,7 +408,7 @@ export function initializeAnimations({reset=false}={}) {
   targets=allTargets.filter(isActive);
   stage=createBuildStage(document.documentElement.lang);cursors=[...stage.querySelectorAll('[data-cursor]')];keyboard=stage.querySelector('.build-keyboard');door=stage.querySelector('.build-door');trace=stage.querySelector('.build-trace path');
   stage.querySelector('.build-skip').addEventListener('click',skip);
-  editorCode=stage.querySelector('.build-editor-code')||null; selectBox=stage.querySelector('.build-select')||null; lines=[{depth:0,text:'$ npm run build',kind:'cmd',start:-1e9}]; openChain=[]; lastCode=''; selectLabel='';
+  editorCode=stage.querySelector('.build-editor-code')||null; selectBox=stage.querySelector('.build-select')||null; lineNo=0; typeEnd=0; lines=[]; const lang=document.documentElement.lang||'en'; addLine(-1,'<!DOCTYPE html>','open',-1e9); addLine(-1,`<html lang="${lang}" dir="${lang==='ar'?'rtl':'ltr'}">`,'open',-1e9); addLine(-1,'<body>','open',-1e9); openChain=[]; lastCode=''; selectLabel='';
   // The whole page is queued in document order; no scrolling is needed to build it.
   queue=targets.filter(el=>!built.has(el.dataset.buildKey));
   queue.forEach(el=>el.classList.add('build-pending'));

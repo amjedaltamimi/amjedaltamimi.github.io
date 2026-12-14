@@ -21,6 +21,8 @@
   <meta name="twitter:image" content="{{IMAGE}}">
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <!-- Load the stored theme before painting the page. -->
+  <style>html.build-boot [data-reveal]{opacity:0}</style>
+  <script>/* Hide the blocks before first paint when the build animation will run, so the finished page never flashes first. */try { const r = document.documentElement, p = location.pathname.includes('projects') ? 'projects' : 'home', s = JSON.parse(sessionStorage.getItem('portfolio-build-' + p) || '{}'), reload = performance.getEntriesByType?.('navigation')[0]?.type === 'reload'; if ((reload || !(s.finished || s.skipped)) && !matchMedia('(prefers-reduced-motion: reduce)').matches) { r.classList.add('build-boot'); setTimeout(() => r.classList.remove('build-boot'), 4000); } } catch {}</script>
   <script>try { const t = localStorage.getItem('portfolio-theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; } catch {}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

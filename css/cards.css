@@ -152,4 +152,5 @@ html[lang="ar"] .eyebrow { text-transform: none; letter-spacing: 0; font-size: .
 
 /* ---- Brand icons inside technology tags ---------------------------------------------- */
 .tags li:has(.tag-icon) { display: inline-flex; align-items: center; gap: .38em; }
+.tag-icon + .tag-icon { margin-inline-start: -.18em; }
 .tag-icon { width: 1.05em; height: 1.05em; flex: none; fill: currentColor; opacity: .85; }

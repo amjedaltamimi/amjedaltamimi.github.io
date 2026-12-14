@@ -1,5 +1,6 @@
 /* Only the active construction pass hides content. The real document remains in flow. */
-[data-reveal].build-pending {
+[data-reveal].build-pending,
+html.build-boot [data-reveal] {
   opacity: 0;
 }
 [data-reveal].build-draft {
@@ -687,3 +688,10 @@ h2.sr { translate: 0 14px; }
 .build-stage .build-editor-code .node.done { opacity: 1; }
 .build-stage .build-editor-code .cmd { color: #c586c0; }
 .build-stage .build-editor-code .ok { color: #dcdcaa; }
+
+/* Editor gutter: line numbers like a real code editor. */
+.build-editor-code .gutter {
+  display: inline-block; min-width: 2.4em; margin-inline-end: 1.1em; padding-inline-end: .2em;
+  font-style: normal; text-align: right; color: #5b5f66; user-select: none;
+}
+.build-editor-code .ln { direction: ltr; }
