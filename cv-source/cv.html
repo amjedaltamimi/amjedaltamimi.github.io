@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Amjed Al-Tamimi — CV</title>
+<!-- Source of assets/documents/cv.pdf. Edit here, then run: npm run build:cv -->
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { width: 210mm; min-height: 297mm; padding: 10mm 13mm 8mm; font-family: Arial, Helvetica, sans-serif; font-size: 9pt; line-height: 1.3; color: #2b2f36; }
+  h1 { font-size: 24pt; line-height: 1; letter-spacing: -.01em; color: #16181d; font-weight: 800; }
+  .headline { margin-top: 1.8mm; font-size: 9.6pt; font-weight: 700; color: #2c4a73; }
+  .headline span { padding: 0 .45em; color: #2c4a73; }
+  .contact { display: grid; grid-template-columns: 1fr 1fr; row-gap: .6mm; margin-top: 2.2mm; padding-bottom: 2.4mm; border-bottom: 2px solid #1f3a5f; color: #6b7079; font-size: 8.8pt; }
+  .contact a { color: inherit; text-decoration: none; }
+  h2 { display: flex; align-items: center; gap: 3mm; margin: 3.2mm 0 1.2mm; font-size: 9.4pt; letter-spacing: .14em; font-weight: 900; color: #16181d; text-transform: uppercase; }
+  h2::after { content: ""; flex: 1; height: 1px; background: #d3dbe5; }
+  p { margin: 0; }
+  .skills p { margin-bottom: .35mm; }
+  b { color: #16181d; }
+  .entry { margin-bottom: 1.3mm; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+  .row .date { flex: none; color: #6b7079; font-size: 9pt; }
+  .role { font-weight: 700; color: #16181d; }
+  .org { color: #6b7079; }
+  .tag { color: #6b7079; font-size: 8.8pt; font-weight: 700; }
+  ul { margin: .3mm 0 0 4.2mm; }
+  li { margin-bottom: .2mm; padding-left: .5mm; }
+  li::marker { color: #2c4a73; }
+  .meta { color: #6b7079; font-size: 9pt; }
+</style>
+</head>
+<body>
+  <h1>AMJED AL-TAMIMI</h1>
+  <p class="headline">Full-Stack Developer<span>|</span>Python &amp; FastAPI<span>|</span>Applied AI</p>
+  <div class="contact">
+    <span>Amman, Jordan · +962 79 631 7345</span>
+    <a href="mailto:p.amjedtamimi@gmail.com">p.amjedtamimi@gmail.com</a>
+    <a href="https://github.com/amjedaltamimi">github.com/amjedaltamimi</a>
+    <a href="https://www.linkedin.com/in/amjed-altamimi">linkedin.com/in/amjed-altamimi</a>
+  </div>
+
+  <h2>Professional Summary</h2>
+  <p>Software developer with a BSc in Artificial Intelligence and hands-on experience in Python-based enterprise systems and AI-enabled web applications. Skilled in HTML, CSS, JavaScript, FastAPI, REST APIs and SQL. Automated employee final settlements on ERPNext across three countries, contributed to a Django/Next.js application, completed an internal AI content-automation project and taught an introductory Python workshop. Seeking junior full-stack, Python backend and applied AI development roles.</p>
+
+  <h2>Technical Skills</h2>
+  <div class="skills">
+    <p><b>Web &amp; programming:</b> Python, JavaScript, HTML5, CSS3, SQL, responsive web interfaces</p>
+    <p><b>Backend &amp; databases:</b> FastAPI, REST APIs, Python validation, automation, PostgreSQL, SQLite</p>
+    <p><b>AI &amp; computer vision:</b> OpenCV, YOLOv8, MediaPipe, scikit-learn, Pandas, Matplotlib</p>
+    <p><b>Familiar with:</b> React fundamentals, Django, Next.js&nbsp;&nbsp; <b>Enterprise:</b> Frappe/ERPNext, Odoo ORM, Zoho</p>
+    <p><b>IT support:</b> Microsoft 365 administration, user accounts &amp; onboarding, roles &amp; permissions, troubleshooting</p>
+    <p><b>Tools &amp; AI-assisted development:</b> Git, GitHub, Linux, VS Code; ChatGPT and Claude for coding, debugging and code review</p>
+  </div>
+
+  <h2>Professional Experience</h2>
+  <div class="entry">
+    <div class="row"><p><span class="role">IT Officer</span> <span class="org">· iValue (Ideal Value for Management Consulting)</span></p><span class="date">Jan 18 – Oct 18, 2026</span></div>
+    <ul>
+      <li>Automated employee final settlements on ERPNext for iValue’s branches in Jordan, the UAE and Saudi Arabia: dues, entitlements and leave balances calculated under each country’s labor law, with the settlement report sent to Zoho for e-signature.</li>
+      <li>Developed Python/Frappe customizations for enterprise workflows, including backend validation, reports and print formats.</li>
+      <li>Contributed to frontend, backend and AI-related features of a company web application using Django and Next.js; supported troubleshooting and delivery.</li>
+    </ul>
+  </div>
+  <div class="entry">
+    <div class="row"><p><span class="role">Python Instructor</span> <span class="org">· KIT - Jordan · Liwan Space, Amman</span></p><span class="date">Oct 2025</span></div>
+    <ul>
+      <li>Designed and taught a three-week Introduction to Python workshop for 30 beginners (three 3-hour Saturday sessions), covering Python fundamentals and an introduction to object-oriented programming.</li>
+    </ul>
+  </div>
+  <div class="entry">
+    <div class="row"><p><span class="role">Data Preparation for AI Training</span> <span class="org">· Freelance</span></p><span class="date">2023</span></div>
+    <ul>
+      <li>Cleaned and prepared datasets for machine-learning model training: removed duplicates and errors, fixed inconsistent records and organized data into a training-ready format.</li>
+    </ul>
+  </div>
+
+  <h2>Selected Projects</h2>
+  <div class="entry">
+    <p><span class="role">AI-Powered Visual Content Automation Platform</span> <span class="tag">· Completed company project — iValue</span></p>
+    <p>Completed an internal workflow transforming real-estate images into marketing videos through image analysis, AI prompting, voiceover scripts, captions and content automation.</p>
+  </div>
+  <div class="entry">
+    <p><span class="role">Real-Time Cheating Detection System</span> <span class="tag">· University graduation project</span></p>
+    <p>Built a Python computer-vision application using OpenCV, YOLOv8 and MediaPipe for real-time face, hand and gaze monitoring; developed a PyQt5 interface with SQLite storage and PDF reports via ReportLab.</p>
+  </div>
+
+  <h2>Relevant Internship</h2>
+  <div class="entry">
+    <div class="row"><p><span class="role">Odoo Developer Intern</span> <span class="org">· FlexOps</span></p><span class="date">Jul – Sep 2024</span></div>
+    <p>Developed an Odoo quotation and coupon-management module using Python, Odoo ORM and XML to customize quotations and automate discount calculations within sales workflows.</p>
+  </div>
+
+  <h2>Education</h2>
+  <p><b>Alzaytoonah University</b> <span class="org">&nbsp;·&nbsp; Bachelor of Artificial Intelligence &nbsp;·&nbsp;</span> <b>GPA: 3.44</b></p>
+
+  <h2>Professional Training &amp; Courses</h2>
+  <div class="entry">
+    <p><span class="role">AI in Action — Practical AI Engineering Program</span> <span class="org">— Step by Step Academy · 80 hours · 30 sessions</span></p>
+    
+    <p>Python and FastAPI AI services, REST APIs, LLM integration and prompt engineering; RAG with document ingestion, embeddings, Milvus, PostgreSQL and MinIO; agent workflows with Langflow and MCP; Langfuse observability and LLM evaluation; integrated capstone project.</p>
+  </div>
+  <div class="entry">
+    <p><span class="role">AI Engineer Core Track: LLM Engineering, RAG, QLoRA, Agents</span> <span class="org">— Udemy · Ed Donner / Ligency · Completed</span></p>
+    <p>LLM applications, retrieval-augmented generation, fine-tuning and agent workflows.</p>
+  </div>
+  <div class="entry">
+    <p><span class="role">The Web Developer Bootcamp 2026</span> <span class="org">— Udemy · Colt Steele · Completed</span></p>
+    <p>Full-stack coursework covering HTML, CSS, JavaScript, React, Node.js, Express and MongoDB.</p>
+  </div>
+</body>
+</html>
