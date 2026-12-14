@@ -8,6 +8,7 @@ export function skills(profile, lang) {
 }
 export function training(profile, lang) {
   const t = value => text(value, lang);
-  const cards = profile.training.map(item => `<article class="training-card" data-reveal><h3>${t(item.title)}</h3><p class="company">${t(item.provider)}</p>${disclosure(t(profile.ui.details), item.description ? `<p>${t(item.description)}</p>` : '')}</article>`).join('');
-  return section('training', t(profile.ui.training), `<div class="training-list cards-grid grid grid-cols-1 gap-4 md:grid-cols-2">${cards}</div>`);
+  // One compact list: a row per course with its provider, and the description under Details.
+  const rows = profile.training.map(item => `<li><article class="training-row" data-reveal><h3>${t(item.title)}</h3><p class="company">${t(item.provider)}</p>${disclosure(t(profile.ui.details), item.description ? `<p>${t(item.description)}</p>` : '')}</article></li>`).join('');
+  return section('training', t(profile.ui.training), `<ul class="training-compact" role="list">${rows}</ul>`);
 }

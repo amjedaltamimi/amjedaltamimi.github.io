@@ -1,6 +1,11 @@
 import { text, safeURL, escapeHTML } from '../utils/html.js';
 import { icon } from '../utils/icons.js';
 
+export function stats(profile, lang) {
+  const items = (profile.highlights ?? []).map(item => `<li data-reveal><strong>${item.value === 'projects' ? profile.projects.length : escapeHTML(item.value)}</strong><span>${text(item.label, lang)}</span></li>`).join('');
+  return items ? `<ul class="stats-strip" role="list">${items}</ul>` : '';
+}
+
 export function hero(profile, lang) {
   const t = value => text(value, lang);
   return `<section class="hero" aria-labelledby="hero-title">

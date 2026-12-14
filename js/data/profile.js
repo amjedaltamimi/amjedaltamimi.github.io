@@ -18,6 +18,13 @@ export const profile = {
     en: 'I’m an AI engineer with a BSc in Artificial Intelligence. I build Python backends and AI-powered features, and I’ve delivered work on Frappe/ERPNext enterprise systems and on a Django/Next.js application with AI capabilities. I also built an internal platform that turns real-estate photos into marketing-video content. My current focus is LLM engineering: RAG pipelines, AI agents and FastAPI services.',
     ar: 'مهندس ذكاء اصطناعي، حاصل على بكالوريوس في الذكاء الاصطناعي. أعمل على تطوير خدمات Backend بلغة Python، ودمج حلول الذكاء الاصطناعي في التطبيقات. عملت على تخصيص أنظمة ERP للمؤسسات، وشاركت في تطوير تطبيق ويب يتضمّن ميزات ذكاء اصطناعي، وطوّرت منصة داخلية تحوّل صور العقارات إلى فيديوهات تسويقية. أركّز حالياً على هندسة النماذج اللغوية الكبيرة، وخاصة أنظمة الاسترجاع المعزّز (RAG) والوكلاء الأذكياء.'
   },
+  // Stats strip under the hero. Only facts already stated on the site; the project count is computed.
+  highlights: [
+    { value: '3', label: { en: 'countries running my ERPNext settlement automation', ar: 'دول تعمل فيها أتمتة المخالصات التي بنيتها' } },
+    { value: 'projects', label: { en: 'featured projects', ar: 'مشاريع مختارة' } },
+    { value: '80', label: { en: 'hours of hands-on AI engineering training', ar: 'ساعة تدريب عملي في هندسة الذكاء الاصطناعي' } },
+    { value: 'BSc', label: { en: 'in Artificial Intelligence', ar: 'بكالوريوس في الذكاء الاصطناعي' } }
+  ],
   availability: { en: 'Open to junior AI engineering and Python backend roles.', ar: 'متاح لوظائف Junior في هندسة الذكاء الاصطناعي وتطوير Backend.' },
   cv: { path: './assets/documents/cv.pdf', filename: 'Amjed-Al-Tamimi-CV.pdf' },
   // Replace the placeholder image with your own photo, or set path to '' to hide it.

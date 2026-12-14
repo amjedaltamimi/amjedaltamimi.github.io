@@ -1,4 +1,4 @@
-import { text, tags, section, safeURL, external, disclosure } from '../utils/html.js';
+import { text, tags, section, safeURL, external } from '../utils/html.js';
 import { icon } from '../utils/icons.js';
 import { imageIcon } from '../utils/image-icon.js';
 
@@ -11,7 +11,7 @@ function projectCard(item, profile, lang) {
     repo ? `<a class="repository-link" href="${repo}" ${external} aria-label="${t(profile.ui.repository)} — ${t(item.name)}" title="${t(profile.ui.repository)}">${imageIcon(item.repositoryIconPath ?? profile.projectIcons?.repository)}<span>${t(profile.ui.repository)}</span>${icon('arrow')}</a>` : '',
     demo ? `<a class="project-demo-link" href="${demo}" ${external}>${t(profile.ui.projectLink)}${icon('arrow')}</a>` : ''
   ].filter(Boolean).join('');
-  return `<article class="card project-card" data-reveal><p class="eyebrow">${t(item.context)}</p><h3>${t(item.name)}</h3>${tags(item.stack ?? [], lang)}${disclosure(t(profile.ui.details), [item.description ?? item.problem, item.description ? null : item.solution].filter(Boolean).map(value => `<p>${t(value)}</p>`).join(''))}${links ? `<div class="project-links">${links}</div>` : ''}</article>`;
+  return `<article class="card project-card" data-reveal><p class="eyebrow">${t(item.context)}</p><h3>${t(item.name)}</h3>${[item.description ?? item.problem, item.description ? null : item.solution].filter(Boolean).map(value => `<p class="project-summary">${t(value)}</p>`).join('')}${tags(item.stack ?? [], lang)}${links ? `<div class="project-links">${links}</div>` : ''}</article>`;
 }
 
 function projectGrid(items, profile, lang) {
