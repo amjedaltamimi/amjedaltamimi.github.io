@@ -11,11 +11,11 @@ export const profile = {
   location: { en: 'Amman, Jordan', ar: 'عمّان، الأردن' },
   // Short metadata description; the full summary is displayed in About.
   introduction: {
-    en: 'AI engineer with a BSc in Artificial Intelligence and hands-on experience delivering Python enterprise systems and AI-enabled web applications.',
-    ar: 'مهندس ذكاء اصطناعي، أطوّر خدمات Backend بلغة Python وتطبيقات تعتمد على الذكاء الاصطناعي، ولديّ خبرة عملية في أنظمة إدارة المؤسسات.'
+    en: 'AI engineer with a BSc in Artificial Intelligence and hands-on experience building Python backends, ERP customizations and AI-enabled web applications.',
+    ar: 'مهندس ذكاء اصطناعي، أطوّر خدمات Backend بلغة Python وتطبيقات تعتمد على الذكاء الاصطناعي، ولديّ خبرة عملية في أنظمة تخطيط موارد المؤسسات (ERP).'
   },
   about: {
-    en: 'I’m an AI engineer with a BSc in Artificial Intelligence. I build Python backends and AI-powered features, and I’ve delivered work on Frappe/ERPNext enterprise systems and on a Django/Next.js application with AI capabilities. I also built an internal platform that turns real-estate photos into marketing-video content. My current focus is LLM engineering: RAG pipelines, AI agents and FastAPI services.',
+    en: 'I’m an AI engineer with a BSc in Artificial Intelligence. I build Python backends and AI-powered features, and I’ve delivered work on Frappe/ERPNext enterprise systems and on a Django/Next.js application with AI capabilities. I also built an internal platform that turns real-estate photos into marketing videos. My current focus is LLM engineering: RAG pipelines, AI agents and FastAPI services.',
     ar: 'مهندس ذكاء اصطناعي، حاصل على بكالوريوس في الذكاء الاصطناعي. أعمل على تطوير خدمات Backend بلغة Python، ودمج حلول الذكاء الاصطناعي في التطبيقات. عملت على تخصيص أنظمة ERP للمؤسسات، وشاركت في تطوير تطبيق ويب يتضمّن ميزات ذكاء اصطناعي، وطوّرت منصة داخلية تحوّل صور العقارات إلى فيديوهات تسويقية. أركّز حالياً على هندسة النماذج اللغوية الكبيرة، وخاصة أنظمة الاسترجاع المعزّز (RAG) والوكلاء الأذكياء.'
   },
   // Stats strip under the hero. Only facts already stated on the site; the project count is computed.
@@ -47,8 +47,8 @@ export const profile = {
       period: { en: 'Jan – Oct 2026', ar: 'كانون الثاني – تشرين الأول 2026' },
       type: { en: 'Professional experience', ar: 'خبرة عملية' },
       points: [
-        { en: 'Automated employee final settlements on ERPNext across iValue’s three branches in Jordan, the UAE and Saudi Arabia: dues, entitlements and leave balances calculated under each country’s labour law, with the settlement report sent to Zoho for e-signature.', ar: 'أتمتة المخالصة النهائية للموظفين على ERPNext في فروع iValue الثلاثة في الأردن والإمارات والسعودية: احتساب المستحقات ورصيد الإجازات وفق قانون العمل في كل دولة، وإرسال تقرير المخالصة إلى Zoho للتوقيع الإلكتروني.' },
-        { en: 'Built Python and Frappe customizations for ERPNext, including server-side validation, custom reports and print formats.', ar: 'تطوير تخصيصات لنظام ERPNext باستخدام Python وFrappe، شملت التحقق من البيانات، والتقارير ونماذج الطباعة.' },
+        { en: 'Automated employee final settlements on ERPNext across iValue’s three branches in Jordan, the UAE and Saudi Arabia: dues, entitlements and leave balances calculated under each country’s labor law, with the settlement report sent to Zoho for e-signature.', ar: 'أتمتة المخالصة النهائية للموظفين على ERPNext في فروع iValue الثلاثة في الأردن والإمارات والسعودية: احتساب المستحقات ورصيد الإجازات وفق قانون العمل في كل دولة، وإرسال تقرير المخالصة إلى Zoho للتوقيع الإلكتروني.' },
+        { en: 'Built Python and Frappe customizations for ERPNext, including server-side validation, custom reports and print formats.', ar: 'تطوير تخصيصات لنظام ERPNext باستخدام Python وFrappe، شملت التحقق من صحة البيانات على الخادم، وتقارير مخصّصة، ونماذج طباعة.' },
         { en: 'Contributed across the frontend, backend and AI features of a Django and Next.js application, and supported debugging and releases.', ar: 'المشاركة في تطوير تطبيق ويب على مستوى الواجهة والخادم وميزات الذكاء الاصطناعي، إلى جانب معالجة الأعطال ودعم تسليم الإصدارات.' }
       ],
       stack: ['Python', 'Frappe', 'ERPNext', 'Zoho', 'Django', 'Next.js']
@@ -59,8 +59,8 @@ export const profile = {
       period: { en: 'Oct 2025', ar: 'تشرين الأول 2025' },
       type: { en: 'Teaching', ar: 'تدريس' },
       points: [
-        { en: 'Designed and taught a three-week Python workshop for 30 beginner students: three Saturday sessions of three hours each (11, 18 and 25 October 2025).', ar: 'إعداد وتقديم ورشة Python لـ 30 طالبًا من المبتدئين على مدى ثلاثة أسابيع: ثلاث جلسات أيام السبت، مدة كل منها ثلاث ساعات (11 و18 و25 تشرين الأول 2025).' },
-        { en: 'Covered Python fundamentals and an introduction to object-oriented programming (OOP), as a foundation for data science and AI.', ar: 'تغطية أساسيات Python ومقدمة في البرمجة كائنية التوجه (OOP)، كأساس للانطلاق نحو علم البيانات والذكاء الاصطناعي.' }
+        { en: 'Designed and taught a three-week Python workshop for 30 beginners: three Saturday sessions of three hours each (11, 18 and 25 October 2025).', ar: 'إعداد وتقديم ورشة Python لـ 30 طالباً مبتدئاً على مدى ثلاثة أسابيع: ثلاث جلسات أيام السبت، مدة كل منها ثلاث ساعات (11 و18 و25 تشرين الأول 2025).' },
+        { en: 'Covered Python fundamentals and an introduction to object-oriented programming (OOP), as a foundation for data science and AI.', ar: 'تغطية أساسيات Python ومقدمة في البرمجة كائنية التوجه (OOP)، تمهيداً للانتقال إلى علم البيانات والذكاء الاصطناعي.' }
       ],
       stack: ['Python', 'OOP', { en: 'Teaching', ar: 'التدريس' }]
     },
@@ -98,8 +98,8 @@ export const profile = {
     {
       name: { en: 'Automated Employee Final Settlement on ERPNext', ar: 'أتمتة المخالصة النهائية للموظفين على ERPNext' },
       context: { en: 'iValue · Jordan, UAE and Saudi Arabia branches', ar: 'iValue · فروع الأردن والإمارات والسعودية' },
-      description: { en: 'Automates the end-of-service settlement for employees: it calculates dues and entitlements and the leave balance, applying each country’s labour law, then generates the settlement report and uploads it to Zoho for the employee to sign electronically. It runs across the company’s three branches in Jordan, the UAE and Saudi Arabia.', ar: 'نظام يؤتمت المخالصة النهائية عند انتهاء خدمة الموظف؛ يحسب المستحقات ورصيد الإجازات تلقائياً وفق قانون العمل في كل دولة، ثم يُصدر تقرير المخالصة ويرفعه إلى Zoho ليوقّعه الموظف إلكترونياً. يعمل في فروع الشركة الثلاثة في الأردن والإمارات والسعودية.' },
-      stack: ['Python', 'Frappe', 'ERPNext', { en: 'Zoho integration', ar: 'التكامل مع Zoho' }, { en: 'Labour law rules (JO · UAE · KSA)', ar: 'قوانين العمل (الأردن · الإمارات · السعودية)' }], repositoryUrl: '', url: ''
+      description: { en: 'Automates end-of-service settlements for employees: it calculates dues, entitlements and leave balances under each country’s labor law, generates the settlement report and uploads it to Zoho for the employee’s e-signature. It runs across iValue’s three branches in Jordan, the UAE and Saudi Arabia.', ar: 'نظام يؤتمت المخالصة النهائية عند انتهاء خدمة الموظف؛ يحسب المستحقات ورصيد الإجازات تلقائياً وفق قانون العمل في كل دولة، ثم يُصدر تقرير المخالصة ويرفعه إلى Zoho ليوقّعه الموظف إلكترونياً. يعمل في فروع الشركة الثلاثة في الأردن والإمارات والسعودية.' },
+      stack: ['Python', 'Frappe', 'ERPNext', { en: 'Zoho integration', ar: 'التكامل مع Zoho' }, { en: 'Labor law rules (JO · UAE · KSA)', ar: 'قوانين العمل (الأردن · الإمارات · السعودية)' }], repositoryUrl: '', url: ''
     },
     {
       name: { en: 'Real-Time Cheating Detection System', ar: 'نظام لكشف الغش لحظياً بالرؤية الحاسوبية' },
@@ -110,7 +110,7 @@ export const profile = {
     {
       name: { en: 'Masrofi — Personal Finance Manager', ar: 'مصروفي — إدارة المصروف الشخصي' },
       context: { en: 'Personal project · In progress', ar: 'مشروع شخصي · قيد التطوير' },
-      description: { en: 'A personal finance manager that brings accounts, income and expenses together in one place. A dashboard shows total balance, income and spending with charts. The interface is built in HTML, CSS and JavaScript; the next stage is a FastAPI backend with a PostgreSQL database, SQLAlchemy models, Pydantic validation and JWT sign-in.', ar: 'تطبيق يجمع الحسابات والدخل والمصروفات في مكان واحد، مع لوحة تعرض الرصيد الكلي وإجمالي الدخل والمصروف برسوم بيانية. الواجهة مبنية بـ HTML وCSS وJavaScript، والمرحلة التالية بناء الـ Backend باستخدام FastAPI وقاعدة بيانات PostgreSQL، مع SQLAlchemy للتعامل مع البيانات، وPydantic للتحقق منها، وتسجيل دخول آمن عبر JWT.' },
+      description: { en: 'A personal finance manager that brings accounts, income and expenses together in one place. A dashboard shows total balance, income and spending with charts. The interface is built in HTML, CSS and JavaScript; the next stage is a FastAPI backend with a PostgreSQL database, SQLAlchemy models, Pydantic validation and JWT authentication.', ar: 'تطبيق يجمع الحسابات والدخل والمصروفات في مكان واحد، مع لوحة تعرض الرصيد الكلي وإجمالي الدخل والمصروف برسوم بيانية. الواجهة مبنية بـ HTML وCSS وJavaScript، والمرحلة التالية بناء الـ Backend باستخدام FastAPI وقاعدة بيانات PostgreSQL، مع SQLAlchemy للتعامل مع البيانات، وPydantic للتحقق منها، وتسجيل دخول آمن عبر JWT.' },
       stack: ['HTML', 'CSS', 'JavaScript', 'Chart.js', 'Python', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Pydantic', 'JWT'], repositoryUrl: '', url: ''
     }
   ],
@@ -125,7 +125,7 @@ export const profile = {
     {
       title: { en: 'AI in Action — Practical AI Engineering', ar: 'AI in Action — هندسة الذكاء الاصطناعي التطبيقية' },
       provider: { en: 'Step by Step Academy · 80 hours · 30 sessions', ar: 'Step by Step Academy · ‏80 ساعة · 30 جلسة' },
-      description: { en: 'Intensive hands-on program covering Python and FastAPI AI services, REST APIs, LLM integration and prompt engineering; document ingestion, embeddings and RAG with Milvus, PostgreSQL and MinIO; agent workflows with Langflow and MCP; and LLM observability and evaluation with Langfuse. Includes an integrated capstone project.', ar: 'برنامج تطبيقي مكثّف في بناء خدمات الذكاء الاصطناعي، يشمل تكامل النماذج اللغوية، وهندسة الموجّهات، وأنظمة الاسترجاع المعزّز وقواعد البيانات المتجهية، وسير عمل الوكلاء، ومراقبة النماذج وتقييمها. يُختتم بمشروع تطبيقي متكامل.' }
+      description: { en: 'Intensive hands-on program covering Python and FastAPI AI services, REST APIs, LLM integration and prompt engineering; document ingestion, embeddings and RAG with Milvus, PostgreSQL and MinIO; agent workflows with Langflow and MCP; and LLM observability and evaluation with Langfuse. Concludes with an end-to-end capstone project.', ar: 'برنامج تطبيقي مكثّف في بناء خدمات الذكاء الاصطناعي، يشمل تكامل النماذج اللغوية، وهندسة الموجّهات، وأنظمة الاسترجاع المعزّز وقواعد البيانات المتجهية، وسير عمل الوكلاء، ومراقبة النماذج وتقييمها. يُختتم بمشروع تطبيقي متكامل.' }
     },
     {
       title: { en: 'AI Engineer Core Track: LLM Engineering, RAG, QLoRA, Agents', ar: 'AI Engineer Core Track: LLM Engineering, RAG, QLoRA, Agents' },
