@@ -4,7 +4,8 @@
 export const profile = {
   settings: { defaultLanguage: 'en', defaultTheme: 'dark', homeProjectLimit: 6 },
   // Public address of the published site; used for the canonical link and share previews.
-  site: { url: 'https://amjedaltamimi.github.io/', shareImage: 'assets/images/og-image.jpg' },
+  // goatcounter: the counter's code name from goatcounter.com (e.g. 'amjedaltamimi'); empty turns analytics off.
+  site: { url: 'https://amjedaltamimi.github.io/', shareImage: 'assets/images/og-image.jpg', goatcounter: 'amjedaltamimi' },
   name: 'Amjed Al-Tamimi',
   title: { en: 'AI Engineer | Python & FastAPI | LLMs, RAG & Agents', ar: 'مهندس ذكاء اصطناعي | تطوير Backend بلغة Python | النماذج اللغوية الكبيرة' },
   location: { en: 'Amman, Jordan', ar: 'عمّان، الأردن' },
