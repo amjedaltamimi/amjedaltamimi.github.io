@@ -19,7 +19,7 @@ let queue = [], slots = [null,null,null];
 let introStart = null, opening = true;
 const positions = new WeakMap();
 // Each worker handles one phase; the pipeline overlaps phases for different blocks.
-export const timings = { draw: 380, write: 300, paint: 340, exit: 640, close: 440, open: 520, emerge: 420, settle: 320, rest: 900 };
+export const timings = { draw: 220, write: 170, paint: 190, exit: 520, close: 340, open: 280, emerge: 300, settle: 150, rest: 600 };
 const durations = [timings.draw,timings.write,timings.paint];
 const sleep = ms => new Promise(resolve=>setTimeout(resolve,ms));
 const clamp = (n,min,max)=>Math.max(min,Math.min(max,n));
@@ -51,7 +51,7 @@ function destination(i) { return currentDock().cursors[i]; }
 // Hand physics for free travel: the pointer is a small mass on a damped spring, so it speeds up,
 // carries momentum, slows into the target with a slight settle, and never teleports.
 const velocities=new WeakMap();
-const SPRING={w:14,z:.86}, MAX_SPEED=1800;
+const SPRING={w:19,z:.86}, MAX_SPEED=1800;
 function park(cursor,i,dt=1/60) {
   const to=destination(i), from=positions.get(cursor)||to;
   cursor.classList.toggle('is-compact',to.compact);
@@ -136,7 +136,7 @@ function describe(el) {
 }
 // The editor grows a DOM tree: landmark ancestors open once, each built block becomes a node
 // under them, its text fills in when it is written, and closing tags appear when the build moves on.
-const TYPE_MS=6, LANDMARKS=/^(header|main|section|footer|article|ul|ol|details|nav)$/, VOID=/^(img|br|hr|input|meta|link|source)$/;
+const TYPE_MS=4, LANDMARKS=/^(header|main|section|footer|article|ul|ol|details|nav)$/, VOID=/^(img|br|hr|input|meta|link|source)$/;
 const ATTRS=['id','class','href','src','alt','role','type','aria-label','aria-labelledby','lang','dir','download'];
 const clip=(v,n)=>v.length>n?v.slice(0,n-1)+'…':v;
 let lineNo=0, typeEnd=0;
@@ -275,9 +275,9 @@ function begin(el,phase,now) {
   const box=el.getBoundingClientRect?.()||{width:0,height:0}, from=positions.get(cursors[phase])||null;
   // Fitts's law: aimed mouse movements take longer with the log of the distance to the target.
   const start=workPoint(phase,box,0).at, dist=from?Math.hypot(start.x-from.x,start.y-from.y):0;
-  const appr=from&&dist>2?clamp(80+55*Math.log2(dist/30+1),110,380):0;
+  const appr=from&&dist>2?clamp(40+28*Math.log2(dist/30+1),60,190):0;
   // Bigger blocks take longer to work on, so the hand keeps a believable speed.
-  const scale=phase===0?clamp(Math.sqrt(Math.hypot(box.width||0,box.height||0)/700),1,1.5):clamp(Math.sqrt((box.width||0)/900),1,1.35);
+  const scale=phase===0?clamp(Math.sqrt(Math.hypot(box.width||0,box.height||0)/700),.6,1.4):clamp(Math.sqrt((box.width||0)/900),.6,1.3);
   const work=durations[phase]*(1-APPROACH)*scale;
   slots[phase]={el,start:now,appr,work,dur:appr+work,from,clicked:false};
   const {tag,cls}=describe(el);
@@ -419,7 +419,8 @@ function setup(reset) {
   frame=requestAnimationFrame(tick);
 }
 motion.addEventListener?.('change',()=>{if(motion.matches)skip();});
-document.addEventListener('focusin',event=>{const el=event.target.closest?.('[data-reveal]');if(el&&!built.has(el.dataset.buildKey)){reveal(el);save();}});
+// Keyboard focus reveals its block at once; focus restored after a mouse click does not.
+document.addEventListener('focusin',event=>{if(event.target.matches?.(':focus-visible')===false)return;const el=event.target.closest?.('[data-reveal]');if(el&&!built.has(el.dataset.buildKey)){reveal(el);save();}});
 
 // Native details emits toggle without bubbling; capture it at the document.
 // A new panel may reopen the portal after the normal page finale.
@@ -439,6 +440,8 @@ document.addEventListener('toggle', event => {
     return;
   }
   if (built.has(el.dataset.buildKey)) return;
+  // Panels the build opened itself are already queued; only a visitor's click needs this path.
+  if (details.dataset.buildOpened!=null&&stage&&!ending) return;
   const parent=details.closest('article[data-reveal]');
   if (parent&&!built.has(parent.dataset.buildKey)) { reveal(parent); save(); }
   if (skipped||motion.matches||!('animate'in Element.prototype)) {

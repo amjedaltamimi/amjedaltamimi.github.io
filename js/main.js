@@ -43,6 +43,8 @@ function render(resetAnimation = false) {
   document.getElementById('language-toggle').addEventListener('click', () => {
     language = language === 'en' ? 'ar' : 'en';
     savePreference('language', language);
+    // A language switch rebuilds the page from the top, like a first visit.
+    window.scrollTo({ top: 0, behavior: 'instant' });
     render(true);
     document.getElementById('language-toggle').focus({ preventScroll: true });
   });
