@@ -102,6 +102,12 @@ export const profile = {
       stack: ['Python', 'Frappe', 'ERPNext', { en: 'Zoho integration', ar: 'التكامل مع Zoho' }, { en: 'Labor law rules (JO · UAE · KSA)', ar: 'قوانين العمل (الأردن · الإمارات · السعودية)' }], repositoryUrl: '', url: ''
     },
     {
+      name: { en: 'FolderMap — Live Project Structure Map', ar: 'FolderMap — خريطة حيّة لهيكل المشاريع' },
+      context: { en: 'Open-source desktop app · Windows', ar: 'تطبيق مكتبي مفتوح المصدر · Windows' },
+      description: { en: 'A desktop app that draws any project’s folder structure as a tree or a pan-and-zoom mind map and updates it live: new, modified and deleted files are badged as they change, and reopening a project lists everything changed since the last visit. It shows Git status, previews code, images, video and PDF, clones public GitHub repositories, and ships as a Windows installer with an “Open with FolderMap” Explorer menu.', ar: 'تطبيق مكتبي يعرض هيكل مجلدات أي مشروع كشجرة أو كخريطة ذهنية قابلة للتكبير والتحريك، ويحدّثها لحظياً؛ إذ يُميّز الملفات الجديدة والمعدّلة والمحذوفة لحظة تغيّرها، ويعرض عند إعادة فتح المشروع كل ما تغيّر منذ آخر مرة. يُظهر حالة الملفات في Git، ويعاين الأكواد والصور والفيديو وملفات PDF، ويستنسخ مستودعات GitHub العامة، ويتوفّر بمثبّت لنظام Windows يضيف خيار "Open with FolderMap" إلى قائمة المستكشف.' },
+      stack: ['Electron', 'Node.js', 'JavaScript', 'HTML & CSS', 'Git & GitHub'], repositoryUrl: 'https://github.com/amjedaltamimi/foldermap', url: ''
+    },
+    {
       name: { en: 'Real-Time Cheating Detection System', ar: 'نظام لكشف الغش لحظياً بالرؤية الحاسوبية' },
       context: { en: 'Graduation project', ar: 'مشروع التخرج' },
       description: { en: 'A Python computer-vision application that monitors faces, hands and gaze in real time with OpenCV, YOLOv8 and MediaPipe, featuring a PyQt5 desktop interface, SQLite storage and PDF reports generated with ReportLab.', ar: 'تطبيق مكتبي بلغة Python يرصد حركة الوجه واليدين واتجاه النظر لحظياً باستخدام تقنيات الرؤية الحاسوبية، ويحفظ النتائج في قاعدة بيانات، ويُصدر تقارير بصيغة PDF.' },
