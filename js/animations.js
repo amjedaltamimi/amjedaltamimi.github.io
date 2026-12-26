@@ -19,8 +19,10 @@ let queue = [], slots = [null,null,null];
 let introStart = null, opening = true;
 const positions = new WeakMap();
 // Each worker handles one phase; the pipeline overlaps phases for different blocks.
-export const timings = { draw: 220, write: 170, paint: 190, exit: 520, close: 340, open: 280, emerge: 300, settle: 150, rest: 600 };
+export const timings = { draw: 190, write: 150, paint: 160, exit: 420, close: 120, open: 60, emerge: 260, settle: 30, rest: 480 };
 const durations = [timings.draw,timings.write,timings.paint];
+// Nobody waits longer than this for the page: a slow device shows whatever is left at once.
+export const BUILD_LIMIT = 3200;
 const sleep = ms => new Promise(resolve=>setTimeout(resolve,ms));
 const clamp = (n,min,max)=>Math.max(min,Math.min(max,n));
 function save() { try { sessionStorage.setItem(storageKey,JSON.stringify({keys:[...built],finished,skipped})); } catch {} }
@@ -93,7 +95,7 @@ function launchArc(from,to,p,i) {
 function intro(now) {
   if(introStart===null) introStart=now;
   const elapsed=now-introStart;
-  const travel=timings.open+timings.emerge+120;
+  const travel=timings.open+timings.emerge+110;
   cursors.forEach((cursor,i)=>{
     const to=destination(i), p=clamp((elapsed-timings.open-i*55)/timings.emerge,0,1);
     // Each worker glides in from its edge on a gentle arc.
@@ -215,7 +217,7 @@ function renderSelect(task) {
   if (!selectBox) return;
   selectBox.classList.toggle('is-on',!!task);
   if (!task) return;
-  const r=task.el.getBoundingClientRect(), {tag,cls}=describe(task.el);
+  const r=boxOf(task.els), {tag,cls}=describe(task.els.length>1?task.el.parentElement:task.el);
   Object.assign(selectBox.style,{left:`${r.left}px`,top:`${r.top}px`,width:`${r.width}px`,height:`${r.height}px`});
   const label=`${tag}${cls?'.'+cls:''}  ${Math.round(r.width)} × ${Math.round(r.height)}`;
   if (label!==selectLabel) { selectBox.querySelector('b').textContent=label; selectLabel=label; }
@@ -271,16 +273,39 @@ function workPoint(i,r,p,radius=0) {
   const t=clamp(top+14,8,innerHeight-30), b=clamp(top+h-14,t,innerHeight-30);
   return {at:{x:left+Math.min(12,w/4)+p*Math.max(0,w-24),y:t+smooth(down)*(b-t)}};
 }
-function begin(el,phase,now) {
-  const box=el.getBoundingClientRect?.()||{width:0,height:0}, from=positions.get(cursors[phase])||null;
+// Neighbouring blocks inside one container are built as a single piece: one box is drawn around
+// them, then they are written and painted together. Fewer trips, at the same hand speed.
+function boxOf(els) {
+  if (els.length===1) return els[0].getBoundingClientRect();
+  const rs=els.map(el=>el.getBoundingClientRect());
+  const left=Math.min(...rs.map(r=>r.left)), top=Math.min(...rs.map(r=>r.top)), right=Math.max(...rs.map(r=>r.right)), bottom=Math.max(...rs.map(r=>r.bottom));
+  return {left,top,right,bottom,width:right-left,height:bottom-top};
+}
+function batchFrom(first) {
+  const els=[first];
+  if (!first.parentElement) return els;
+  for (const el of queue.slice(queue.indexOf(first)+1)) {
+    if (els.length===4||el.parentElement!==first.parentElement||!visible(el)) break;
+    if (boxOf([...els,el]).height>innerHeight*.6) break;
+    els.push(el);
+  }
+  return els;
+}
+function begin(els,phase,now) {
+  const el=els[0], box=boxOf(els), from=positions.get(cursors[phase])||null;
   // Fitts's law: aimed mouse movements take longer with the log of the distance to the target.
   const start=workPoint(phase,box,0).at, dist=from?Math.hypot(start.x-from.x,start.y-from.y):0;
   const appr=from&&dist>2?clamp(40+28*Math.log2(dist/30+1),60,190):0;
   // Bigger blocks take longer to work on, so the hand keeps a believable speed.
   const scale=phase===0?clamp(Math.sqrt(Math.hypot(box.width||0,box.height||0)/700),.6,1.4):clamp(Math.sqrt((box.width||0)/900),.6,1.3);
   const work=durations[phase]*(1-APPROACH)*scale;
-  slots[phase]={el,start:now,appr,work,dur:appr+work,from,clicked:false};
-  const {tag,cls}=describe(el);
+  const radius=els.length>1?10:parseFloat(getComputedStyle(el).borderTopLeftRadius)||0;
+  slots[phase]={el,els,radius,start:now,appr,work,dur:appr+work,from,clicked:false};
+  els.forEach(item=>prepare(item,phase,now));
+}
+// Move one block into the given phase, and show that step in the editor.
+function prepare(el,phase,now) {
+  const {tag}=describe(el);
   if (phase===0) el.__treeLine=treeNode(el,now);
   const line=el.__treeLine;
   if (line&&phase===1) {
@@ -302,22 +327,30 @@ function advance(now) {
   // Work backwards so a completed stage can pass its element to the next worker immediately.
   for (let phase=2;phase>=0;phase--) {
     const task=slots[phase]; if (!task) continue;
-    if (built.has(task.el.dataset.buildKey)) { slots[phase]=null; continue; }
-    if (!isActive(task.el)) { slots[phase]=null; continue; }
-    if (!visible(task.el)) { reveal(task.el); save(); slots[phase]=null; continue; }
+    // Blocks finished another way (keyboard focus, a closed panel, scrolled away) leave the batch.
+    task.els=task.els.filter(el=>{
+      if (built.has(el.dataset.buildKey)||!isActive(el)) return false;
+      if (visible(el)) return true;
+      reveal(el); save(); return false;
+    });
+    if (!task.els.length) { slots[phase]=null; continue; }
+    task.el=task.els[0];
     if (now-task.start<(task.dur||durations[phase])) continue;
     if (phase===2) {
       // The finished block settles into place, like a component dropped into the layout.
-      task.el.animate?.([{transform:'translateY(5px) scale(.992)'},{transform:'none'}],{duration:360,easing:'cubic-bezier(.2,.8,.2,1)'});
-      reveal(task.el); save(); slots[phase]=null;
+      task.els.forEach(el=>{
+        el.animate?.([{transform:'translateY(5px) scale(.992)'},{transform:'none'}],{duration:360,easing:'cubic-bezier(.2,.8,.2,1)'});
+        reveal(el);
+      });
+      save(); slots[phase]=null;
     }
-    else if (!slots[phase+1]) { slots[phase]=null; begin(task.el,phase+1,now); }
+    else if (!slots[phase+1]) { slots[phase]=null; begin(task.els,phase+1,now); }
   }
   if (!slots[0]) {
     queue=queue.filter(el=>!built.has(el.dataset.buildKey)&&isActive(el));
     // Blocks on screen are built by the workers first, wherever the visitor has scrolled.
     const next=queue.find(visible);
-    if (next) { queue=queue.filter(el=>el!==next); begin(next,0,now); }
+    if (next) { const els=batchFrom(next); queue=queue.filter(el=>!els.includes(el)); begin(els,0,now); }
     // Nothing left on screen: finish the rest of the page so no scrolling is needed.
     else if (queue.length) { queue.forEach(reveal); queue=[]; save(); }
   }
@@ -329,14 +362,14 @@ function drawFrame(now) {
   slots.forEach((task,i)=>{
     const cursor=cursors[i], prev={...positions.get(cursor)}; cursor.classList.toggle('is-idle',!task);
     if (!task) { park(cursor,i,dt); return lean(cursor,prev,dt); }
-    const el=task.el,r=el.getBoundingClientRect(),t=now-task.start;
+    const {els,radius}=task,r=boxOf(els),t=now-task.start;
     // First the hand travels to the block (Fitts timing), then it does the work itself.
-    const p=clamp((t-task.appr)/task.work,0,1), radius=parseFloat(getComputedStyle(el).borderTopLeftRadius)||0;
+    const p=clamp((t-task.appr)/task.work,0,1);
     let {at,path}=workPoint(i,r,p,radius);
     if (path) paths.push(path);
-    if (i===1) { paths.push(traceRectangle(r,1,radius).path); el.style.setProperty('--write-progress',`${p*100}%`); }
+    if (i===1) { paths.push(traceRectangle(r,1,radius).path); els.forEach(el=>el.style.setProperty('--write-progress',`${p*100}%`)); }
     // Color is applied progressively while the brush sweeps over the block.
-    if (i===2) el.style.setProperty('--draft-gray',String(1-p));
+    if (i===2) els.forEach(el=>el.style.setProperty('--draft-gray',String(1-p)));
     if (t<task.appr&&task.from) at=reach(task.from,workPoint(i,r,0,radius).at,t/task.appr,40);
     else if (!task.clicked) { task.clicked=true; click(cursor); }
     position(cursor,at.x,at.y); lean(cursor,prev,dt);
@@ -354,6 +387,7 @@ function drawFrame(now) {
 function tick(now) {
   if (!stage||ending) return;
   if(opening&&!intro(now)){frame=requestAnimationFrame(tick);return;}
+  if (now-introStart>BUILD_LIMIT) { slots.forEach(task=>task?.els.forEach(reveal)); slots=[null,null,null]; queue.forEach(reveal); queue=[]; save(); }
   advance(now); drawFrame(now);
   // Once every block is built, the workers rest briefly at the dock, then leave.
   if(!queue.length&&slots.every(s=>!s)){doneSince??=now;if(now-doneSince>=timings.rest){finale();return;}}
@@ -385,7 +419,7 @@ async function finale() {
     setTimeout(()=>click(c),i*70+170);
   });
   const k=keyboard.getBoundingClientRect();
-  keyboard.animate([{transform:'translate(0,0)'},{transform:`translate(0,${innerHeight-k.top+40}px)`}],{duration:timings.exit-80,delay:260,easing:'ease-in',fill:'forwards'});
+  keyboard.animate([{transform:'translate(0,0)'},{transform:`translate(0,${innerHeight-k.top+40}px)`}],{duration:timings.exit-120,delay:120,easing:'ease-in',fill:'forwards'});
   await sleep(timings.exit+170);if(token!==generation)return;
   stage.classList.add('build-closed');await sleep(timings.close+100);if(token!==generation)return;
   finished=true;ending=false;save();clearStage();
@@ -402,6 +436,8 @@ function setup(reset) {
   const counts=new Map();
   for(const el of allTargets){const section=el.closest('section');const group=section?.id||(section?.classList.contains('hero')?'hero':el.closest('header')?'header':el.closest('footer')?'footer':'archive');const i=counts.get(group)||0;counts.set(group,i+1);el.dataset.buildKey=`${group}:${i}`;}
   if(skipped||motion.matches||!('animate'in Element.prototype)){targets=allTargets.filter(isActive);skip();return;}
+  // The cover was already lifted because the connection is slow: keep the page that is showing.
+  if(document.documentElement.dataset?.buildLate!=null){delete document.documentElement.dataset.buildLate;finished=true;}
   if(finished){targets=allTargets.filter(isActive);markAll();return;}
   // The first build covers everything, including the collapsed project details.
   document.querySelectorAll?.('details.card-disclosure:not([open])').forEach(d=>{d.dataset.buildOpened='';d.open=true;});
@@ -433,7 +469,9 @@ document.addEventListener('toggle', event => {
     targets=targets.filter(target=>target!==el);
    
     queue=queue.filter(target=>target!==el);
-    slots=slots.map(task=>task?.el===el?null:task);
+    slots.forEach(task=>{if(task)task.els=task.els.filter(item=>item!==el);});
+    slots=slots.map(task=>task?.els.length?task:null);
+    slots.forEach(task=>{if(task)task.el=task.els[0];});
     el.classList.remove('build-pending','build-draft','build-paint');
     el.style.removeProperty('--draft-gray');
     el.style.removeProperty('--write-progress');

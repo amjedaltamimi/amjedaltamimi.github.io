@@ -1,7 +1,6 @@
+import { escapeHTML, text } from './text.js';
 import { iconPaths, tagIcons } from '../data/tech-icons.js';
-// Escape editable text before it enters an HTML template.
-export const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
-export const text = (value, lang) => escapeHTML(typeof value === 'object' && value !== null ? value[lang] ?? value.en : value);
+export { escapeHTML, text };
 
 // Accept only safe contact URLs and relative paths; ignore empty links.
 export function safeURL(value) {

@@ -1,5 +1,5 @@
 import { profile } from '../data/profile.js';
-import { text } from '../utils/html.js';
+import { text } from '../utils/text.js';
 
 // Decorative collaborators, keyboard and entrance/exit portal. Never intercept page input.
 export function createBuildStage(lang) {

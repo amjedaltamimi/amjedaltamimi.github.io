@@ -76,4 +76,11 @@ for (const filename of ['index.html', 'projects.html']) {
   assert.ok(!visible(html).includes('3.44'));
   assert.ok(html.includes(`data-page="${filename === 'index.html' ? 'home' : 'projects'}"`));
 }
+// The pages carry the CSS and the default language, so they must be regenerated after an edit.
+const { execFileSync } = await import('node:child_process');
+const pages = () => Promise.all(['index.html', 'projects.html'].map(name => readFile(new URL('../' + name, import.meta.url), 'utf8')));
+const before = await pages();
+execFileSync(process.execPath, [new URL('../scripts/build-html.mjs', import.meta.url).pathname.replace(/^\/(?=[A-Z]:)/i, '')], { stdio: 'ignore' });
+assert.deepEqual(before.map(html => html.replace(/\r/g, '')), (await pages()).map(html => html.replace(/\r/g, '')), 'Generated pages were out of date; they are rebuilt now.');
+assert.ok(!before[0].includes('tech-icons.js') && !before[0].includes('fonts.googleapis.com/css'), 'First visit must not load logo data or web fonts.');
 console.log('Passed: bilingual pages, project limits, optional links, local assets, metadata, and layout contracts.');
