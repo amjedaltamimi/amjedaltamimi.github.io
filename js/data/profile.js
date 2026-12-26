@@ -2,6 +2,7 @@
 // Bilingual fields use { en, ar }; fixed names use a single string.
 // The Arabic is written for Arabic readers, not translated line by line from the English.
 export const profile = {
+  // defaultTheme is only the no-JavaScript fallback; the site follows the visitor's device theme.
   settings: { defaultLanguage: 'en', defaultTheme: 'dark', homeProjectLimit: 6 },
   // Public address of the published site; used for the canonical link and share previews.
   // goatcounter: the counter's code name from goatcounter.com (e.g. 'amjedaltamimi'); empty turns analytics off.

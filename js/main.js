@@ -9,9 +9,16 @@ import { initializeScrollMotion } from './scroll-motion.js';
 const root = document.documentElement;
 const page = document.body.dataset.page === 'projects' ? 'projects' : 'home';
 let language = readPreference('language', profile.settings.defaultLanguage);
-let theme = readPreference('theme', profile.settings.defaultTheme);
+// The device's light/dark setting decides, until the visitor picks a theme with the button.
+const systemLight = window.matchMedia('(prefers-color-scheme: light)');
+const savedTheme = () => { const saved = readPreference('theme', ''); return ['light', 'dark'].includes(saved) ? saved : ''; };
+let theme = savedTheme() || (systemLight.matches ? 'light' : 'dark');
 if (!['en', 'ar'].includes(language)) language = 'en';
-if (!['light', 'dark'].includes(theme)) theme = 'dark';
+systemLight.addEventListener?.('change', () => {
+  if (savedTheme()) return;
+  theme = systemLight.matches ? 'light' : 'dark';
+  applyTheme();
+});
 
 function applyTheme() {
   root.dataset.theme = theme;
