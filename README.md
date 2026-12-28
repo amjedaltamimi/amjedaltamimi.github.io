@@ -74,6 +74,14 @@ Content is rewritten from the supplied CV. Employment title, dates, course detai
 
 Run `npm test` to check both bilingual pages, project limits (0, 1, 5, 6, 7 and 12), optional repository/demo links, contact links, escaping, local assets and metadata. The project was syntax-checked and static asset references were checked. `npm test` also runs a simulated DOM test for construction, the exit sequence, one-time state and reduced-motion fallback. Interactive browser testing could not run in the creation environment because Chromium navigation was blocked by administrator policy, including intercepted local fixture URLs. Before publishing, check the theme/language toggles, mobile menu, scroll reveal, download, and contact links on a real phone and desktop. Tailwind compilation also needs to be verified after `npm install`.
 
+## Security
+
+`npm run build:html` writes a Content-Security-Policy into both pages: only this site's files, the hashed inline scripts and the pinned GoatCounter script may run. A new external service (script, image, font, API or form) must be added to `policy` in `scripts/build-html.mjs`. Text goes through `escapeHTML` and links through `safeURL`.
+
+## New Year confetti
+
+`js/new-year.js` starts `js/confetti.js` in the first minute of every 1 January (visitor's clock), once per visitor per year. The page never scrolls by itself; the paper moves with the visitor's scrolling. The new year is then traced in zeros and ones, fills in as big digits, and the page is built again from the top. Add `?party` to the address to preview it. Visitors with reduced motion do not get it.
+
 ## Draw → Write → Paint animation
 
 - `js/components/build-stage.js` creates the decorative SVG cursors, trace path, keyboard, exit door and skip button. The overlay does not intercept pointer or touch events apart from the skip button.

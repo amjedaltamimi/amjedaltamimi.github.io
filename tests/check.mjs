@@ -3,6 +3,7 @@ import { access, readFile } from 'node:fs/promises';
 import { profile } from '../js/data/profile.js';
 import { renderPage } from '../js/render.js';
 import { projects, allProjects } from '../js/components/projects.js';
+import { partyDelay } from '../js/new-year.js';
 import { safeURL, escapeHTML } from '../js/utils/html.js';
 
 // Icon paths contain arbitrary numbers, so text checks ignore inline SVG.
@@ -66,8 +67,33 @@ for (const language of ['en', 'ar']) {
 }
 assert.equal(safeURL('javascript:alert(1)'), '');
 assert.equal(safeURL(''), '');
+// The New Year party runs in the first minute of 1 January only, once per year, every year.
+assert.equal(partyDelay(new Date(2026, 11, 31, 23, 59, 59)), 1000);
+for (const year of [2027, 2028, 2035]) {
+  assert.equal(partyDelay(new Date(year, 0, 1), year - 1), 0);
+  assert.equal(partyDelay(new Date(year, 0, 1, 0, 0, 59), year - 1), 0);
+  assert.ok(partyDelay(new Date(year, 0, 1, 0, 0, 20), year) > 300 * 86_400_000);
+  assert.ok(partyDelay(new Date(year, 0, 1, 0, 1), year - 1) > 300 * 86_400_000);
+  assert.ok(partyDelay(new Date(year, 5, 15), year - 1) > 0);
+}
 assert.equal(escapeHTML('<script>'), '&lt;script&gt;');
 for (const path of [profile.cv.path, profile.photo.path, profile.projectIcons.repository, ...profile.socialLinks.map(item=>item.iconPath)]) await access(new URL('../' + path, import.meta.url));
+// Text from profile.js can never become markup, and links accept only safe protocols.
+const hostile = '"><img src=x onerror=alert(1)><script>alert(1)</script>';
+const attacked = projects({ ...profile, projects: [{ ...example, name: hostile, context: hostile, description: hostile, stack: [hostile], repositoryUrl: 'https://example.com/' + hostile, url: 'data:text/html,x' }] }, 'en');
+assert.ok(!/<script|<img src=x|href="data:/.test(attacked));
+for (const url of ['data:text/html,x', 'vbscript:x', ' java\nscript:alert(1)', '//evil.example', './../x"onclick="y']) assert.equal(safeURL(url), '');
+const { createHash } = await import('node:crypto');
+for (const filename of ['index.html', 'projects.html']) {
+  const source = (await readFile(new URL('../' + filename, import.meta.url), 'utf8')).replace(/\r\n/g, '\n');
+  const policy = source.match(/Content-Security-Policy" content="([^"]+)"/)?.[1] ?? '';
+  const scripts = policy.match(/script-src ([^;]+)/)?.[1] ?? '';
+  assert.ok(policy.includes("default-src 'none'") && policy.includes("base-uri 'none'") && scripts && !/unsafe|\*/.test(scripts));
+  assert.ok(source.indexOf('Content-Security-Policy') < source.indexOf('<script'));
+  for (const [, code] of source.matchAll(/<script>([\s\S]*?)<\/script>/g)) assert.ok(scripts.includes(createHash('sha256').update(code).digest('base64')), 'Inline script is not allowed by the policy.');
+  for (const [tag] of source.matchAll(/<script[^>]+src="https:[^>]*>/g)) assert.ok(/integrity="sha384-/.test(tag), 'External scripts need an integrity hash.');
+  assert.ok(!/<[^>]+\son[a-z]+=/i.test(source.replace(/<(script|style)[\s\S]*?<\/\1>/g, '')), 'No inline event handlers.');
+}
 for (const filename of ['index.html', 'projects.html']) {
   const html = await readFile(new URL('../' + filename, import.meta.url), 'utf8');
   assert.ok(html.includes('<meta name="description"'));

@@ -1,4 +1,5 @@
 import { readFile, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { profile } from '../js/data/profile.js';
 import { renderPage } from '../js/render.js';
 import { escapeHTML } from '../js/utils/html.js';
@@ -23,6 +24,22 @@ const preloads = [...modules].map(path => `  <link rel="modulepreload" href="./$
 const lang = profile.settings.defaultLanguage;
 const theme = profile.settings.defaultTheme;
 const template = await readFile(new URL('../templates/index.html', import.meta.url), 'utf8');
+// Security policy: only this site's own files, the inline scripts below (allowed by their hash) and the
+// visit counter may run. Injected scripts, event attributes, frames, plugins and forms are blocked.
+const counter = /^[a-z0-9-]+$/.test(profile.site.goatcounter || '') ? `https://${profile.site.goatcounter}.goatcounter.com` : '';
+// A fixed counter version whose content is checked by the browser: a changed file does not run.
+const COUNTER_SCRIPT = 'https://gc.zgo.at/count.v5.js';
+const COUNTER_HASH = 'sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ';
+const inlineHashes = [...template.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(([, code]) => `'sha256-${createHash('sha256').update(code.replace(/\r\n/g, '\n')).digest('base64')}'`);
+const policy = [
+  "default-src 'none'",
+  `script-src 'self' ${inlineHashes.join(' ')}${counter && ` ${COUNTER_SCRIPT}`}`,
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  'font-src https://fonts.gstatic.com',
+  `img-src 'self' data:${counter && ` ${counter}`}`,
+  `connect-src 'self'${counter && ` ${counter}`}`,
+  "base-uri 'none'", "form-action 'none'"
+].join('; ');
 for (const [page, filename] of [['home', 'index.html'], ['projects', 'projects.html']]) {
   const values = {
     PAGE: page, LANG: lang, DIR: lang === 'ar' ? 'rtl' : 'ltr', THEME: theme,
@@ -32,7 +49,8 @@ for (const [page, filename] of [['home', 'index.html'], ['projects', 'projects.h
     URL: escapeHTML(new URL(page === 'home' ? '' : filename, profile.site.url).href),
     IMAGE: escapeHTML(new URL(profile.site.shareImage, profile.site.url).href),
     // Cookie-free visit counter, only when a GoatCounter code is configured.
-    ANALYTICS: /^[a-z0-9-]+$/.test(profile.site.goatcounter || '') ? `  <script data-goatcounter="https://${profile.site.goatcounter}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>\n` : ''
+    POLICY: policy,
+    ANALYTICS: counter ? `  <script data-goatcounter="${counter}/count" async src="${COUNTER_SCRIPT}" integrity="${COUNTER_HASH}" crossorigin="anonymous"></script>\n` : ''
   };
   const html = template.replace(/\{\{([A-Z]+)\}\}/g, (_, key) => values[key]);
   await writeFile(new URL(`../${filename}`, import.meta.url), html);

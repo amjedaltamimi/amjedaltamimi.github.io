@@ -4,6 +4,7 @@ import { readPreference, savePreference } from './utils/storage.js';
 import { initializeNavigation } from './navigation.js';
 import { initializeAnimations } from './animations.js';
 import { initializeScrollMotion } from './scroll-motion.js';
+import { initializeNewYear } from './new-year.js';
 
 // Application entry point: manage preferences and refresh the UI on language changes.
 const root = document.documentElement;
@@ -72,6 +73,7 @@ async function render(resetAnimation = false) {
   });
 }
 await render();
+initializeNewYear(() => render(true));
 // Prepare the language switch in the background so it stays instant.
 const warmUp = () => (window.requestIdleCallback ?? (run => setTimeout(run, 1500)))(() => { loadRenderer().catch(() => {}); });
 if (document.readyState === 'complete') warmUp(); else addEventListener('load', warmUp, { once: true });
