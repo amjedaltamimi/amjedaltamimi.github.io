@@ -80,7 +80,7 @@ Run `npm test` to check both bilingual pages, project limits (0, 1, 5, 6, 7 and 
 
 ## New Year confetti
 
-`js/new-year.js` starts `js/confetti.js` in the first minute of every 1 January (visitor's clock), once per visitor per year. The page never scrolls by itself; the paper moves with the visitor's scrolling. The new year is then traced in zeros and ones, fills in as big digits, and the page is built again from the top. Add `?party` to the address to preview it. Visitors with reduced motion do not get it.
+`js/new-year.js` starts `js/confetti.js` at midnight on every 1 January, or on a visitor's first visit during that day (24 hours, visitor's clock), once per visitor per year. Change `PARTY_DAYS` to adjust the period. The page never scrolls by itself; the paper moves with the visitor's scrolling. The new year is then traced in zeros and ones, fills in as big digits, and the page is built again from the top. Add `?party` to the address to preview it. Visitors with reduced motion do not get it.
 
 ## Draw → Write → Paint animation
 

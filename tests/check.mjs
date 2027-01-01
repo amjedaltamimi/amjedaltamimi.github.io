@@ -67,13 +67,13 @@ for (const language of ['en', 'ar']) {
 }
 assert.equal(safeURL('javascript:alert(1)'), '');
 assert.equal(safeURL(''), '');
-// The New Year party runs in the first minute of 1 January only, once per year, every year.
+// The New Year party runs for the 24 hours of 1 January only, once per year, every year.
 assert.equal(partyDelay(new Date(2026, 11, 31, 23, 59, 59)), 1000);
 for (const year of [2027, 2028, 2035]) {
   assert.equal(partyDelay(new Date(year, 0, 1), year - 1), 0);
-  assert.equal(partyDelay(new Date(year, 0, 1, 0, 0, 59), year - 1), 0);
-  assert.ok(partyDelay(new Date(year, 0, 1, 0, 0, 20), year) > 300 * 86_400_000);
-  assert.ok(partyDelay(new Date(year, 0, 1, 0, 1), year - 1) > 300 * 86_400_000);
+  assert.equal(partyDelay(new Date(year, 0, 1, 23, 59, 59), year - 1), 0);
+  assert.ok(partyDelay(new Date(year, 0, 1, 12), year) > 300 * 86_400_000);
+  assert.ok(partyDelay(new Date(year, 0, 2), year - 1) > 300 * 86_400_000);
   assert.ok(partyDelay(new Date(year, 5, 15), year - 1) > 0);
 }
 assert.equal(escapeHTML('<script>'), '&lt;script&gt;');
